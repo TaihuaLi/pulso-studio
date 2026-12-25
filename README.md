@@ -2,7 +2,7 @@
 
 Zero-theory circuit, tribal, guaracha, Brazilian, and tech-house production studio + Learn-vs-Produce session balancer built for after-hours kiki DJs.
 
-**Live App (GitHub Pages):** https://taihuali.github.io/pulso-studio/
+**Live App (GitHub Pages):** https://taihuali.com/pulso-studio/
 
 ## What's Inside
 - **Session Balancer**: `30m / 60m / 90m / 120m` budgets, `15/85` Kiki Crunch / `25/75` Sweet Spot / `45/55` Deep Craft splits, weekly anti-tutorial-purgatory guardrail, gated 3-phase timer, and 4-week Ableton escalation ladder.
@@ -21,6 +21,6 @@ Zero-theory circuit, tribal, guaracha, Brazilian, and tech-house production stud
 - **Kiki Blueprint (6:00)**: Interactive 192-bar arrangement map with Ableton Locators and sprint loading.
 
 ## iPhone Tips
-1. Open https://taihuali.github.io/pulso-studio/ directly in **Safari** for full speaker/AirPods output.
+1. Open https://taihuali.com/pulso-studio/ directly in **Safari** for full speaker/AirPods output.
 2. Default **HTML5 Audio** engine plays through the media channel even with the iPhone Silent switch on. You can switch between `HTML5 Audio` and `Web Audio` anytime.
 3. Tap **Share → Add to Home Screen** in Safari to pin PULSO as a standalone studio app.
