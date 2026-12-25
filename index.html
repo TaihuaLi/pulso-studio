@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PULSO" />
+  <title>PULSO — Ableton Live Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        if (window.localStorage.getItem('pulso_theme_v1') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-full m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Persistent Studio Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12h3l2-6 4 12 3-8 2 4 2-2h4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight">PULSO</h1>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--primary)] text-[var(--primary)]">
+                Ableton Live Edition
+              </span>
+              <button id="header-dna-pill" type="button" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Nina Flowers DNA · 5A · 131 BPM
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Zero-Theory Circuit, Tribal &amp; Guaracha Studio · Stock Ableton Devices Only · Real MIDI &amp; WAV Exports
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button id="btn-theme-toggle" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer shrink-0" aria-label="Toggle color theme">
+            Light Mode
+          </button>
+          <div id="header-ratio-badge" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center gap-2">
+            <span id="header-ratio-dot" class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
+            <span id="header-ratio-text" class="tabular-nums">28% Learn / 72% Produce — Healthy Zone</span>
+          </div>
+          <button id="header-play-btn" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-2 cursor-pointer shrink-0">
+            <span id="header-play-icon" aria-hidden="true">▶</span>
+            <span id="header-play-label">Play Groove</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tab Strip -->
+      <nav aria-label="Studio Sections" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pt-2 border-t border-[var(--border)]">
+        <button id="tab-balancer" type="button" class="nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Session Balancer
+        </button>
+        <button id="tab-lab" type="button" class="nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">
+          Circuit Lab &amp; Export
+        </button>
+        <button id="tab-blueprint" type="button" class="nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">
+          Kiki Blueprint (6:00)
+        </button>
+        <button id="tab-path" type="button" class="nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">
+          Ableton Path &amp; Downloads
+        </button>
+      </nav>
+    </header>
+
+    <!-- Toast Feedback Banner -->
+    <div id="toast-banner" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 toast-enter">
+      <span id="toast-message">Ready.</span>
+      <button id="toast-close" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer px-2 py-0.5 rounded border border-[var(--border)]">Dismiss</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: SESSION BALANCER                                             -->
+    <!-- =================================================================== -->
+    <main id="panel-balancer" class="space-y-5">
+
+      <!-- Current Kiki Track Strip -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1 min-w-0">
+          <label for="current-track-input" class="text-xs font-bold uppercase tracking-wide text-[var(--primary)] shrink-0">Active Kiki Track</label>
+          <input id="current-track-input" type="text" maxlength="80" value="Afterhours Tambor Edit #1" class="flex-1 min-w-0 text-sm font-semibold bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div class="flex items-center gap-3 shrink-0 text-xs">
+          <span id="track-bp-progress" class="font-mono tabular-nums text-[var(--muted-foreground)]">Blueprint: 0 / 8 sections built</span>
+          <button id="btn-jump-bp-status" type="button" class="font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+            Open Map →
+          </button>
+        </div>
+      </section>
+
+      <!-- Time Budget & Mode Selector -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">1. Pick Your Ableton Session Budget</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Open Ableton with a locked Learn / Produce split so you ship tracks instead of hoarding loops.</p>
+            </div>
+            <div class="flex items-center gap-1.5" role="group" aria-label="Session duration">
+              <button type="button" data-budget="30" class="budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">30m</button>
+              <button type="button" data-budget="60" class="budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">60m</button>
+              <button type="button" data-budget="90" class="budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">90m</button>
+              <button type="button" data-budget="120" class="budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">120m</button>
+            </div>
+          </div>
+
+          <div id="mode-cards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold">Time Split Breakdown</span>
+              <span id="split-total-label" class="font-mono tabular-nums text-[var(--muted-foreground)]">60 min total · 5 min fixed USB export</span>
+            </div>
+            <div class="w-full h-7 rounded-lg overflow-hidden flex border border-[var(--border)] bg-[var(--content)]">
+              <div id="split-bar-learn" class="h-full flex items-center justify-center text-xs font-bold text-[var(--primary-foreground)] transition-all duration-300" style="width: 25%; background-color: var(--chart-1);">
+                <span id="split-bar-learn-text" class="truncate px-1">15m</span>
+              </div>
+              <div id="split-bar-produce" class="h-full flex items-center justify-center text-xs font-bold text-[var(--primary-foreground)] transition-all duration-300" style="width: 67%; background-color: var(--primary);">
+                <span id="split-bar-produce-text" class="truncate px-1">40m</span>
+              </div>
+              <div id="split-bar-bounce" class="h-full flex items-center justify-center text-xs font-bold text-[var(--foreground)] transition-all duration-300" style="width: 8%; background-color: var(--chart-3);">
+                <span id="split-bar-bounce-text" class="truncate px-1">5m</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: var(--chart-1);"></span>
+                <span id="split-legend-learn" class="text-[var(--muted-foreground)] tabular-nums">Phase 1 Learn: 15m</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: var(--primary);"></span>
+                <span id="split-legend-produce" class="text-[var(--muted-foreground)] tabular-nums">Phase 2 Ableton Sprint: 40m</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: var(--chart-3);"></span>
+                <span id="split-legend-bounce" class="text-[var(--muted-foreground)] tabular-nums">Phase 3 Cmd+Shift+R USB: 5m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Ratio Guardrail Card -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base sm:text-lg font-bold">Weekly Guardrail</h2>
+              <span id="weekly-status-pill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--success)] text-[var(--success)]">
+                Healthy Zone
+              </span>
+            </div>
+            <p id="weekly-status-copy" class="text-xs text-[var(--muted-foreground)]">
+              You are spending most of your studio time actually finishing Ableton edits instead of watching tutorials.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">Learn Time Logged</span>
+              <span id="weekly-learn-val" class="font-mono tabular-nums font-bold">56m (28%)</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">Produce &amp; USB Time</span>
+              <span id="weekly-produce-val" class="font-mono tabular-nums font-bold">144m (72%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full overflow-hidden flex bg-[var(--background)] border border-[var(--border)]">
+              <div id="weekly-bar-learn" class="h-full transition-all duration-300" style="width: 28%; background-color: var(--chart-1);"></div>
+              <div id="weekly-bar-produce" class="h-full transition-all duration-300" style="width: 72%; background-color: var(--success);"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>0% Learn</span>
+              <span>Target ≤ 35%</span>
+              <span>Danger &gt; 45%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-simulate-binge" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 transition cursor-pointer">
+              Test +45m Tutorial Binge
+            </button>
+            <button id="btn-reset-week" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+              Reset Week
+            </button>
+            <span id="weekly-sessions-count" class="text-xs text-[var(--muted-foreground)] ml-auto tabular-nums">3 sessions shipped</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active 3-Phase Timer & Hard Gate -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Active Ableton Mission</span>
+              <span id="mission-source-badge" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+                Nina Flowers DNA
+              </span>
+            </div>
+            <h2 id="mission-title" class="text-lg sm:text-xl font-bold truncate">Guaracha Horn Hook + 16th Aleteo Shaker</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">1-Concept → 1-Ableton-Move gate stops endless loopitis and ships tracks.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl px-4 py-2 text-center min-w-[120px]">
+              <div id="timer-phase-label" class="text-xs text-[var(--muted-foreground)] font-medium">Phase 1 · Learn</div>
+              <div id="timer-display" class="text-2xl font-mono font-bold tabular-nums tracking-tight">15:00</div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button id="timer-start-btn" type="button" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Start</button>
+                <button id="timer-reset-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 cursor-pointer">Reset</button>
+              </div>
+              <button id="timer-next-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer" disabled>
+                Check Phase 1 to Unlock →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="timer-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div id="phase-card-1" class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide">Phase 1 · Learn</span>
+              <span id="phase-badge-1" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">Active</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Hard-capped micro-drill. Audition 1 concept, download its MIDI if helpful, then jump straight into Ableton.</p>
+            <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+              <input id="gate-learn-check" type="checkbox" class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
+              <span id="gate-learn-label">Hear how a 3-note Phrygian half-step (+1) gives guaracha horns instant fire over a C minor sub.</span>
+            </label>
+            <button id="btn-jump-lab" type="button" class="w-full text-xs font-semibold px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer">
+              Jump to Circuit Lab &amp; Grab MIDI →
+            </button>
+          </div>
+
+          <div id="phase-card-2" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3 opacity-65">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide">Phase 2 · Ableton Sprint</span>
+              <span id="phase-badge-2" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Locked</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Check off all 3 concrete moves in your Ableton Live project right now.</p>
+            <div id="gate-produce-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div id="phase-card-3" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3 opacity-65">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide">Phase 3 · Ship to USB</span>
+              <span id="phase-badge-3" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Locked</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">5 min fixed. Hit <strong>Cmd/Ctrl+Shift+R</strong> in Ableton to bounce a rough mix tagged with Camelot Key + BPM.</p>
+            <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+              <input id="gate-usb-check" type="checkbox" class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" disabled />
+              <span>Exported rough bounce (Normalize OFF, Dither OFF for MP3 test) and checked beatgrid in Rekordbox/Serato.</span>
+            </label>
+            <button id="btn-log-session" type="button" class="w-full text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" disabled>
+              Log Session to USB Crate
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Week Ableton Escalation Ladder -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">4-Week Ableton Kiki Escalation Ladder</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Go from Session View edits to a full 6-minute original without facing an empty Arrangement View.</p>
+          </div>
+          <span id="ladder-active-label" class="text-xs font-medium text-[var(--primary)]">Current: Wk 1 · Kiki Private Edit</span>
+        </div>
+        <div id="ladder-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CIRCUIT LAB & REAL ABLETON EXPORTS                           -->
+    <!-- =================================================================== -->
+    <main id="panel-lab" class="hidden space-y-5">
+
+      <!-- DJ Style DNA Preset Cards -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Pick a DJ Style DNA Preset</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Loads authentic BPM, Camelot key, Latin swing, and 16-step patterns ready to audition or export into Ableton.</p>
+          </div>
+          <span class="text-xs font-medium text-[var(--success)]">Direct .MID &amp; .WAV export ready</span>
+        </div>
+        <div id="preset-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Transport, Controls & Direct Ableton Export Bar -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center gap-2.5 pb-4 border-b border-[var(--border)]">
+          <button id="lab-play-btn" type="button" class="text-sm font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+            <span id="lab-play-icon" aria-hidden="true">▶</span>
+            <span id="lab-play-label">Play</span>
+          </button>
+
+          <label class="flex items-center gap-2 text-xs font-medium bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <span class="text-[var(--muted-foreground)]">BPM</span>
+            <input id="lab-bpm-slider" type="range" min="124" max="134" value="131" class="w-24 sm:w-28 accent-[var(--primary)] cursor-pointer" />
+            <span id="lab-bpm-readout" class="font-mono tabular-nums font-bold w-8 text-right">131</span>
+          </label>
+
+          <label class="flex items-center gap-2 text-xs font-medium bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <span class="text-[var(--muted-foreground)]">Camelot Key</span>
+            <select id="lab-key-select" class="bg-transparent text-[var(--foreground)] font-semibold focus:outline-none cursor-pointer">
+              <option value="4A">4A · F minor</option>
+              <option value="5A">5A · C minor</option>
+              <option value="6A">6A · G minor</option>
+              <option value="7A">7A · D minor</option>
+              <option value="8A">8A · A minor</option>
+            </select>
+          </label>
+
+          <button id="toggle-sidechain" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg border border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]" id="sidechain-dot"></span>
+            <span id="sidechain-label">Sidechain Pump: ON</span>
+          </button>
+
+          <button id="toggle-swing" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]" id="swing-dot"></span>
+            <span id="swing-label">Groove Swing: Straight</span>
+          </button>
+
+          <button id="btn-clear-solo" type="button" class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] ml-auto cursor-pointer">
+            Reset Mutes/Solos
+          </button>
+        </div>
+
+        <!-- Audio Output & Sound Check Bar -->
+        <div class="flex flex-wrap items-center gap-2.5 bg-[var(--content)] border border-[var(--border)] rounded-xl p-3">
+          <audio id="groove-audio-el" controls loop preload="auto" playsinline style="color-scheme: dark;" class="h-9 flex-1 min-w-[200px] max-w-md rounded-lg"></audio>
+
+          <label class="flex items-center gap-2 text-xs font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+            <span class="text-[var(--muted-foreground)]">Vol</span>
+            <input id="lab-volume-slider" type="range" min="0" max="100" value="90" class="w-20 accent-[var(--primary)] cursor-pointer" />
+            <span id="lab-volume-readout" class="font-mono tabular-nums font-bold w-9 text-right">90%</span>
+          </label>
+
+          <button id="toggle-audio-engine" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
+            Engine: HTML5 Audio
+          </button>
+
+          <button id="btn-sound-check" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+            Test Beep
+          </button>
+
+          <div id="audio-status-badge" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] flex items-center gap-1.5">
+            <span id="audio-status-dot" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] shrink-0"></span>
+            <span id="audio-status-text">Ready</span>
+          </div>
+        </div>
+
+        <!-- Real Ableton Live Export Row -->
+        <div class="flex flex-wrap items-center gap-2 pb-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)] mr-1">Drop Into Ableton:</span>
+          <button id="btn-export-drum-midi" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--primary)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            ↓ Drum Rack MIDI (.mid)
+          </button>
+          <button id="btn-export-melodic-midi" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--accent)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            ↓ Sub + Horn MIDI (.mid)
+          </button>
+          <button id="btn-export-wav" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--success)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+            ↓ Bounce 4-Bar Loop (.wav)
+          </button>
+          <button id="btn-export-cuesheet" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            ↓ Locator Cue Sheet (.txt)
+          </button>
+        </div>
+
+        <!-- 16-Step Sequencer Grid -->
+        <div class="overflow-x-auto pb-1">
+          <div class="min-w-[780px] space-y-2">
+            <div class="grid gap-1.5 items-center" style="grid-template-columns: 196px repeat(16, minmax(0, 1fr));">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)] px-1">
+                Layer (click to inspect) · M / S
+              </div>
+              <div id="step-header-row" class="contents">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div id="sequencer-rows" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+          <span>Tap any step to cycle notes/hits. Drum Rack MIDI maps Kick→C1, Slap→D1, Surdo Lo→F1, Shaker→F#1, Surdo Hi→G1, Conga→A1, OH→A#1.</span>
+          <span class="font-mono tabular-nums" id="lab-pattern-readout">Step -- / 16</span>
+        </div>
+      </section>
+
+      <!-- Zero-Theory + Ableton Stock Device Inspector -->
+      <section id="component-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2.5">
+            <span id="inspector-color-chip" class="w-3.5 h-3.5 rounded shrink-0" style="background-color: var(--primary);"></span>
+            <div>
+              <h3 id="inspector-title" class="text-base sm:text-lg font-bold">SUB BASS — Zero-Theory &amp; Ableton Inspector</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Click any layer label above to inspect both the club rule and the exact stock Ableton Live rack.</p>
+            </div>
+          </div>
+          <button id="btn-try-drill" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+            Try This Drill Live
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">DJ Booth Translation</div>
+            <p id="inspector-booth" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">The No-Theory Rule</div>
+            <p id="inspector-rule" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--success)]">Where Your Faves Use It</div>
+            <p id="inspector-djs" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--primary)] rounded-lg p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--warning)]">Ableton Stock Rack</div>
+            <p id="inspector-ableton" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+          </div>
+        </div>
+        <div id="inspector-drill-note" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg px-3.5 py-2">
+          Drill ready — click "Try This Drill Live" to isolate and hear this rule on the beat.
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: KIKI BLUEPRINT (6:00 ABLETON ARRANGEMENT MAP)                -->
+    <!-- =================================================================== -->
+    <main id="panel-blueprint" class="hidden space-y-5">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">6-Minute Ableton Arrangement Map (192 Bars)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Right-click Ableton's scrub ruler → <strong>Add Locator</strong> at every bar marker below for effortless Session → Arrangement recording.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="blueprint-bpm-tag" class="text-xs font-mono tabular-nums font-semibold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)]">
+              At 131 BPM · Total 5:52
+            </div>
+            <button id="btn-bp-export-cuesheet" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--primary)] hover:opacity-90 cursor-pointer">
+              ↓ Cue Sheet (.txt)
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div class="min-w-[740px] space-y-2">
+            <div id="blueprint-timeline" class="flex items-end gap-1.5 h-44 bg-[var(--content)] border border-[var(--border)] rounded-xl p-3">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1 font-mono tabular-nums">
+              <span>Loc 1: Bar 1</span>
+              <span>Loc 3: Bar 65</span>
+              <span>Loc 5: Bar 97 (Peak)</span>
+              <span>Loc 8: Bar 161 (Outro)</span>
+              <span id="blueprint-end-time">Bar 192 (5:52)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Section Inspector -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="bp-sec-locator" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--primary)] text-[var(--primary)]">Locator: Bar 1</span>
+              <span id="bp-sec-bars" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Bars 1–32</span>
+              <span id="bp-sec-time" class="text-xs font-mono text-[var(--muted-foreground)]">0:00 – 0:59</span>
+              <span id="bp-sec-energy" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">Energy: Low / Mix-In</span>
+            </div>
+            <h3 id="bp-sec-title" class="text-lg sm:text-xl font-bold">DJ Intro</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+              <input id="bp-sec-done-check" type="checkbox" class="accent-[var(--success)] w-4 h-4 cursor-pointer" />
+              <span>Section Built</span>
+            </label>
+            <button id="btn-load-sprint" type="button" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              Load Ableton Sprint →
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Component Layer Status</div>
+          <div id="bp-layers-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-4 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">DJ Transition Advice</div>
+            <p id="bp-sec-advice" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--primary)] rounded-lg p-4 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--warning)]">Ableton Automation Move</div>
+            <p id="bp-sec-ableton" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-4 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--success)]">Paired 10-Min Micro-Lesson</div>
+            <p id="bp-sec-lesson" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: ABLETON ZERO-THEORY PATH & DOWNLOADS                         -->
+    <!-- =================================================================== -->
+    <main id="panel-path" class="hidden space-y-5">
+
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Zero-Theory Ableton Live Path</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">6 practical modules built exclusively with stock Ableton Live devices. Zero sheet music, zero paid plugins.</p>
+          </div>
+          <div class="flex items-center gap-3 min-w-[210px]">
+            <div class="flex-1 h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div id="path-progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 17%;"></div>
+            </div>
+            <span id="path-progress-text" class="text-xs font-mono tabular-nums font-bold shrink-0">1 / 6 Ready</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pt-1" role="group" aria-label="Filter modules by DJ DNA">
+          <button type="button" data-filter="all" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All</button>
+          <button type="button" data-filter="medina" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Brian Medina</button>
+          <button type="button" data-filter="ibiza" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Erick Ibiza</button>
+          <button type="button" data-filter="montanez" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Jesús Montañez</button>
+          <button type="button" data-filter="flowers" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Nina Flowers</button>
+          <button type="button" data-filter="erre" class="path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Luis Erre</button>
+        </div>
+      </section>
+
+      <section id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Real Ableton Live Export Kit -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Ableton Live Starter Export Kit</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">All 4 buttons download real files generated right from your active preset, BPM, Camelot key, Swing &amp; Sidechain.</p>
+          </div>
+          <span id="export-kit-badge" class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)]">
+            Nina Flowers · 5A · 131 BPM
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button id="kit-btn-drum-midi" type="button" class="text-left bg-[var(--content)] border border-[var(--primary)] hover:opacity-90 rounded-xl p-4 space-y-1.5 transition cursor-pointer">
+            <div class="text-xs font-bold text-[var(--primary)]">REAL .MID · DRUM RACK</div>
+            <div class="text-sm font-semibold">Ableton Drum Rack MIDI</div>
+            <div class="text-xs text-[var(--muted-foreground)]">4-bar loop mapped to C1–A#1 pads with optional Latin swing ticks baked in.</div>
+          </button>
+          <button id="kit-btn-melodic-midi" type="button" class="text-left bg-[var(--content)] border border-[var(--accent)] hover:opacity-90 rounded-xl p-4 space-y-1.5 transition cursor-pointer">
+            <div class="text-xs font-bold text-[var(--accent)]">REAL .MID · 2 TRACKS</div>
+            <div class="text-sm font-semibold">Sub + Horn Melodic MIDI</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Separate Operator/Drift tracks locked to your active Camelot key (R, +1, m3, 8v).</div>
+          </button>
+          <button id="kit-btn-wav" type="button" class="text-left bg-[var(--content)] border border-[var(--success)] hover:opacity-90 rounded-xl p-4 space-y-1.5 transition cursor-pointer">
+            <div class="text-xs font-bold text-[var(--success)]">REAL .WAV · 16-BIT PCM</div>
+            <div class="text-sm font-semibold">Bounce 4-Bar Audio Loop</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Offline-rendered seamless 4-bar groove to drag straight into Session View.</div>
+          </button>
+          <button id="kit-btn-cuesheet" type="button" class="text-left bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-4 space-y-1.5 transition cursor-pointer">
+            <div class="text-xs font-bold text-[var(--warning)]">GUIDE .TXT · 192 BARS</div>
+            <div class="text-sm font-semibold">Ableton Locator Cue Sheet</div>
+            <div class="text-xs text-[var(--muted-foreground)]">All 9 Locator bars, Scale MIDI setup, Glue sidechain settings &amp; USB checklist.</div>
+          </button>
+        </div>
+
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+          <div class="space-y-0.5 min-w-0">
+            <span class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">Last Downloaded File</span>
+            <div id="last-export-file" class="font-mono font-bold text-[var(--foreground)] break-all">No file exported yet — click any kit button above.</div>
+          </div>
+          <button id="btn-reset-all-progress" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 shrink-0 cursor-pointer">
+            Reset Saved Progress
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'pulso_ableton_studio_v1';
+
+      // =====================================================================
+      // DATA DEFINITIONS
+      // =====================================================================
+      const CAMELOT_KEYS = {
+        '4A': { label: '4A · F minor', short: '4A', rootName: 'F', subMidi: 29, hornMidi: 53 },
+        '5A': { label: '5A · C minor', short: '5A', rootName: 'C', subMidi: 36, hornMidi: 60 },
+        '6A': { label: '6A · G minor', short: '6A', rootName: 'G', subMidi: 31, hornMidi: 55 },
+        '7A': { label: '7A · D minor', short: '7A', rootName: 'D', subMidi: 38, hornMidi: 62 },
+        '8A': { label: '8A · A minor', short: '8A', rootName: 'A', subMidi: 33, hornMidi: 57 }
+      };
+
+      const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+      const BALANCE_MODES = [
+        {
+          id: 'crunch',
+          name: 'Kiki Crunch',
+          ratio: '15% / 85%',
+          learnPct: 15,
+          desc: 'Party is this weekend — one quick ear drill, then finish & export in Ableton.'
+        },
+        {
+          id: 'sweet',
+          name: 'Sweet Spot',
+          ratio: '25% / 75%',
+          learnPct: 25,
+          desc: 'Learn 1 component, drop its MIDI into Ableton, build it right into your track.'
+        },
+        {
+          id: 'deep',
+          name: 'Deep Craft',
+          ratio: '45% / 55%',
+          learnPct: 45,
+          desc: 'Early-week Drum Rack layering, Groove Pool swing & sound design.'
+        }
+      ];
+
+      const LADDER_STAGES = [
+        {
+          id: 1,
+          week: 'Wk 1',
+          title: 'Kiki Private Edit',
+          detail: 'Warp an acapella over a custom 32-bar Ableton Drum Rack intro & outro.',
+          mission: 'Warp Acapella + 32-Bar Drum Rack Intro/Outro',
+          learnTask: 'Notice how muting the sub in bars 1–16 lets you blend cleanly on CDJs.',
+          produceTasks: [
+            'Drag Drum Rack MIDI (.mid) onto Track 1 at your set BPM',
+            'Drop your diva/Latin acapella (Complex Warp mode) at Bar 33',
+            'Automate Auto Filter high-pass sweep across bars 29–32'
+          ]
+        },
+        {
+          id: 2,
+          week: 'Wk 2',
+          title: '4 AM Drum Weapon',
+          detail: 'Hypnotic 4-min tribal/Brazilian groove tool built in Session View.',
+          mission: 'Surdo + Conga Pocket with Groove Pool Swing',
+          learnTask: 'Toggle Groove Swing Straight vs Latin to hear the human pocket move.',
+          produceTasks: [
+            'Duplicate Drum Rack scenes & apply MPC 16 Swing-58 from Groove Pool',
+            'Add EQ Eight low-cut (90 Hz) on Congas/Shakers so lows stay clean',
+            'Record 4 minutes into Arrangement View (press Tab → Record)'
+          ]
+        },
+        {
+          id: 3,
+          week: 'Wk 3',
+          title: 'Club Bootleg Remix',
+          detail: 'Vocal + Scale-locked Operator sub + guaracha brass stabs.',
+          mission: 'Camelot Sub (Operator) + Guaracha Horn Stabs',
+          learnTask: 'Hear how R → +1 dark Phrygian tension locks directly to the vocal Camelot key.',
+          produceTasks: [
+            'Drop Sub + Horn MIDI (.mid) onto Operator / Drift tracks',
+            'Insert Ableton Scale MIDI Effect set to Minor or Phrygian root',
+            'Sidechain Sub with Glue Compressor (Audio From: Kick, Ratio 4:1)'
+          ]
+        },
+        {
+          id: 4,
+          week: 'Wk 4',
+          title: 'Original Circuit Anthem',
+          detail: 'Full 6-min 192-bar original using Ableton Locators & Utility Bass Mono.',
+          mission: 'Full 192-Bar Energy Arc + 1-Bar Fake-Out',
+          learnTask: 'Compare a straight drop against a 1-bar silence fake-out before Bar 97.',
+          produceTasks: [
+            'Add all 9 Locators from the downloadable Cue Sheet (.txt)',
+            'Hard-cut Drum Group clip on beat 4 of Bar 96 with an Echo throw',
+            'Drop Utility (Bass Mono 120 Hz) + Limiter on Master before export'
+          ]
+        }
+      ];
+
+      const PRESETS = {
+        medina: {
+          id: 'medina',
+          dj: 'Brian Medina',
+          dna: 'Brian Medina DNA',
+          vibe: 'Afro-Latin Tribal & Private Edit',
+          bpm: 129,
+          key: '8A',
+          swing: true,
+          sidechain: true,
+          note: 'Warm bouncing Afro-Latin conga pocket with punchy private-edit space.',
+          missionTitle: 'Afro-Latin Conga Pocket & Private-Edit Groove',
+          learnTask: 'Toggle Groove Swing between Straight and Latin on the conga/shaker pattern to feel the hip-swing.',
+          produceTasks: [
+            'Load Drum Rack MIDI & drop MPC 16 Swing-58 onto Congas',
+            'Place Glue Compressor sidechain on Sub (Audio From: Kick)',
+            'Cut a vocal chant loop cleanly on Beat 1 of Bar 33'
+          ],
+          patterns: {
+            kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            sub:   [0,0,1,0, 0,0,1,3, 0,0,2,0, 0,0,1,0],
+            tom:   [0,0,0,1, 0,0,2,0, 0,1,0,0, 0,0,2,1],
+            conga: [1,0,1,2, 0,1,0,2, 1,0,2,1, 0,2,1,2],
+            horn:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,3,1],
+            hat:   [1,0,2,1, 1,0,2,0, 1,0,2,1, 1,1,2,0]
+          }
+        },
+        ibiza: {
+          id: 'ibiza',
+          dj: 'Erick Ibiza',
+          dna: 'Erick Ibiza DNA',
+          vibe: 'Peak Tech-Tribal Anthem',
+          bpm: 128,
+          key: '6A',
+          swing: false,
+          sidechain: true,
+          note: 'Razor-tight straight tech-house hats fused with massive rolling tribal low-end.',
+          missionTitle: 'Tight Tech-House Drive & Rolling Sidechain Sub',
+          learnTask: 'A/B Sidechain Pump ON vs OFF to hear how the kick stays massive above a rolling sub.',
+          produceTasks: [
+            'Keep open hats quantized straight on steps 3, 7, 11, 15 in Drum Rack',
+            'Set Operator sub attack to 3ms + Glue Compressor Fast Attack ducking',
+            'Sweep Auto Filter LP cutoff open on Horn stabs into Bar 97'
+          ],
+          patterns: {
+            kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            sub:   [0,1,3,1, 0,1,3,0, 0,1,3,1, 0,2,1,0],
+            tom:   [0,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,2,0],
+            conga: [0,0,1,0, 0,1,0,2, 0,0,1,0, 2,0,1,0],
+            horn:  [1,0,0,0, 0,0,0,0, 0,0,3,0, 0,0,1,0],
+            hat:   [1,0,2,0, 1,0,2,1, 1,0,2,0, 1,0,2,1]
+          }
+        },
+        montanez: {
+          id: 'montanez',
+          dj: 'Jesús Montañez',
+          dna: 'Jesús Montañez DNA',
+          vibe: 'Dark 4 AM Ritual',
+          bpm: 127,
+          key: '4A',
+          swing: false,
+          sidechain: true,
+          note: 'Hypnotic dark Phrygian tension (+1 half-step) and thunderous ritual surdo toms.',
+          missionTitle: 'Dark Phrygian Sub + Syncopated Surdo Ritual',
+          learnTask: 'Solo Sub + Surdo/Tom and listen to how the R → +1 half-step creates instant 4 AM darkness.',
+          produceTasks: [
+            'Drop Scale MIDI Effect (Phrygian, F) before Operator Sub',
+            'Send Surdo/Tom hits to Return Track A (Reverb, Decay 2.8s, HP 250Hz)',
+            'Strip open hats out during the 16-bar 4 AM Strip-Back'
+          ],
+          patterns: {
+            kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            sub:   [0,0,1,0, 0,0,2,0, 0,0,1,0, 0,2,1,0],
+            tom:   [0,0,0,1, 0,0,1,0, 0,2,0,0, 0,1,0,2],
+            conga: [0,0,0,2, 0,0,1,0, 0,0,0,2, 1,0,0,0],
+            horn:  [0,0,0,0, 2,0,0,0, 0,0,0,0, 2,0,1,0],
+            hat:   [0,0,2,0, 0,1,2,0, 0,0,2,0, 0,1,2,1]
+          }
+        },
+        flowers: {
+          id: 'flowers',
+          dj: 'Nina Flowers',
+          dna: 'Nina Flowers DNA',
+          vibe: 'Guaracha / Tribalacha Fire',
+          bpm: 131,
+          key: '5A',
+          swing: true,
+          sidechain: true,
+          note: 'Explosive bouncy guaracha brass stabs, rapid aleteo 16th shakers & samba energy.',
+          missionTitle: 'Guaracha Horn Hook + 16th Aleteo Shaker',
+          learnTask: 'Hear how a 3-note Phrygian half-step (+1) gives guaracha horns instant fire over a C minor sub.',
+          produceTasks: [
+            'Import Drum Rack + Sub/Horn MIDI into Ableton at 131 BPM',
+            'Shape Horn stab in Drift/Simpler with fast Filter Env + short Room Reverb',
+            'Put Utility (Bass Mono 120 Hz) on Sub + Kick Group before bouncing'
+          ],
+          patterns: {
+            kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            sub:   [0,0,1,3, 0,0,1,0, 0,0,2,3, 0,0,1,0],
+            tom:   [0,0,0,1, 0,0,2,1, 0,0,0,1, 0,2,1,0],
+            conga: [1,0,2,0, 1,2,0,2, 1,0,2,1, 0,2,2,0],
+            horn:  [0,0,0,1, 0,0,3,0, 0,0,2,0, 1,0,1,0],
+            hat:   [1,1,2,1, 1,1,2,1, 1,1,2,1, 1,1,2,1]
+          }
+        },
+        erre: {
+          id: 'erre',
+          dj: 'Luis Erre',
+          dna: 'Luis Erre DNA',
+          vibe: 'Electrotribal & Diva Reconstruct',
+          bpm: 128,
+          key: '7A',
+          swing: false,
+          sidechain: true,
+          note: 'Signature Electrotribal drive — gritty tech-electro bass, interlocking tribal drums & big diva vocal energy.',
+          missionTitle: 'Electrotribal Tech Bass + Reconstructed Diva Drop',
+          learnTask: 'Notice how the driving straight 16th bass and lifted R → m3 stabs create big-room Electrotribal momentum around diva vocals.',
+          produceTasks: [
+            'Drop Sub + Horn MIDI onto Drift/Operator with Saturator (Soft Clip, +3 dB)',
+            'Sidechain bass hard to Kick C1 (Glue Compressor 4:1, Fast Attack) for clean pump',
+            'Warp a classic diva acapella in Complex mode and carve Horn gaps around lyrics'
+          ],
+          patterns: {
+            kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            sub:   [0,1,3,1, 0,0,1,2, 0,1,3,1, 0,3,1,0],
+            tom:   [0,0,1,0, 0,0,2,1, 0,0,1,0, 0,2,0,1],
+            conga: [0,0,1,2, 0,1,0,2, 0,0,2,1, 0,1,2,0],
+            horn:  [1,0,0,0, 0,0,3,0, 0,0,1,0, 0,0,3,0],
+            hat:   [1,0,2,0, 1,1,2,0, 1,0,2,0, 1,1,2,1]
+          }
+        }
+      };
+
+      const LAYERS = [
+        {
+          id: 'kick',
+          name: 'KICK',
+          sublabel: 'C1 · 4-on-floor',
+          states: ['·', 'ON'],
+          colorVar: '--primary',
+          booth: 'Your heartbeat and mix anchor. Every CDJ beatgrid locks onto these four hits per bar.',
+          rule: 'Never move kicks off beats 1, 5, 9, and 13 during your main groove. Drop only the final beat of an 8- or 16-bar phrase.',
+          djs: 'Erick Ibiza keeps kicks punchy and tight; Jesús Montañez adds darker sub-tail weight for 4 AM rooms.',
+          ableton: 'Drum Rack pad C1 (36) → Saturator (Analog Clip, +2 dB) → EQ Eight (subtle 55 Hz bump, gentle dip @ 280 Hz).',
+          drillText: 'Click "Try This Drill Live" to mute/unmute the Kick and feel the low-end anchor vanish.',
+          runDrill: () => {
+            soloState.kick = false;
+            muteState.kick = !muteState.kick;
+            return muteState.kick
+              ? 'Kick MUTED — feel how the track floats without dancefloor gravity.'
+              : 'Kick BACK IN — instant chest-hit anchor restored.';
+          }
+        },
+        {
+          id: 'sub',
+          name: 'SUB BASS',
+          sublabel: 'R / +1 / 8v',
+          states: ['·', 'R', '+1', '8v'],
+          colorVar: '--chart-1',
+          booth: 'What vibrates the club floor. Match the root note to your vocal Camelot key so mashups never clash.',
+          rule: 'Just 3 notes drive 90% of circuit/tribal bass: Root (R), Dark Tension (+1 semitone), and Octave Jump (8v).',
+          djs: 'Jesús Montañez lives on R → +1 tension; Nina Flowers bounces R → 8v; Erick Ibiza & Luis Erre drive gritty rolling Electrotribal octaves.',
+          ableton: 'Scale (Minor/Phrygian) → Operator (Sine + subtle Saw LP @ 260 Hz) → Glue Compressor (Sidechain: Kick, 4:1, Attack 0.1ms) → Utility (Bass Mono 120 Hz).',
+          drillText: 'Solo Kick + Sub and flip Sidechain Pump ON/OFF to hear why pro club bass breathes.',
+          runDrill: () => {
+            setAllSoloFalse();
+            soloState.kick = true;
+            soloState.sub = true;
+            sidechainOn = !sidechainOn;
+            updateLabControlUI();
+            return `Soloed Kick + Sub with Sidechain Pump ${sidechainOn ? 'ON (clean ducking gap on beats 1-5-9-13)' : 'OFF (hear how low-end clashes with kick)'}.`;
+          }
+        },
+        {
+          id: 'tom',
+          name: 'SURDO / TOM',
+          sublabel: 'F1/G1 · Lo/Hi',
+          states: ['·', 'Lo', 'Hi'],
+          colorVar: '--chart-2',
+          booth: 'The rolling thunder underneath the groove — connecting Brazilian samba drums with warehouse techno.',
+          rule: 'Put Low Surdo/Tom hits in the pockets BEFORE or AFTER a kick (steps 4, 7, 10, 14) to pull dancers forward.',
+          djs: 'Brian Medina and Nina Flowers layer woody surdo patterns to ignite Tribalacha drops.',
+          ableton: 'Drum Rack pads F1 (41) / G1 (43) → EQ Eight (HP @ 65 Hz to protect sub) → Return Send A (short room Reverb, HP 250 Hz).',
+          drillText: 'Solo Kick + Surdo/Tom to isolate the hypnotic tribal conversation beneath everything.',
+          runDrill: () => {
+            setAllSoloFalse();
+            soloState.kick = true;
+            soloState.tom = true;
+            return 'Soloed Kick + Surdo/Tom — hypnotic tribal bounce with zero chords needed.';
+          }
+        },
+        {
+          id: 'conga',
+          name: 'CONGA / TAMB',
+          sublabel: 'A1/D1 · Op/Sl',
+          states: ['·', 'Op', 'Sl'],
+          colorVar: '--chart-3',
+          booth: 'The hip-shake layer. At 4 AM with eyes closed, the whole floor locks onto this call-and-response.',
+          rule: 'Open tone (Op) asks the question, crisp Slap/Tamborim (Sl) answers it.',
+          djs: 'Brian Medina builds full Afro-Latin edits around swung congas; Nina Flowers accents fast Brazilian tamborim slaps.',
+          ableton: 'Drum Rack pads A1 (45) / D1 (38) → Groove Pool (MPC 16 Swing-58) → EQ Eight (HP @ 110 Hz) → Drum Buss (small Boom off, Crunch 10%).',
+          drillText: 'Flip Latin Groove Swing ON/OFF while Conga & Hats play to hear straight vs swung timing.',
+          runDrill: () => {
+            setAllSoloFalse();
+            soloState.conga = true;
+            soloState.hat = true;
+            swingOn = !swingOn;
+            updateLabControlUI();
+            return `Soloed Conga + Hats with Swing ${swingOn ? 'LATIN (shifted even 16ths for authentic swing)' : 'STRAIGHT (quantized tech-house grid)'}.`;
+          }
+        },
+        {
+          id: 'horn',
+          name: 'GUARACHA HORN',
+          sublabel: 'R / +1 / m3',
+          states: ['·', 'R', '+1', 'm3'],
+          colorVar: '--chart-4',
+          booth: 'The hands-in-the-air screamer. Drops right after a fake-out or answers vocal lines.',
+          rule: 'Keep hooks to 2–3 short stabs on off-beats using only Root (R), tense half-step (+1), or minor-3rd lift (m3).',
+          djs: 'Nina Flowers & Colombian guaracha rely on biting brass stabs; Luis Erre lifts classic diva reconstructions with R → m3 electro-tribal hits; Jesús Montañez drops dark +1 warnings.',
+          ableton: 'Scale (Minor/Phrygian) → Drift or Simpler Brass (2 detuned saws, fast Filter Env) → Auto Filter → Saturator → Short Echo (1/8 dotted, 18% wet).',
+          drillText: 'Solo Kick + Sub + Horn to check that brass stabs hit in the empty rhythmic pockets.',
+          runDrill: () => {
+            setAllSoloFalse();
+            soloState.kick = true;
+            soloState.sub = true;
+            soloState.horn = true;
+            return 'Soloed Kick + Sub + Guaracha Horn — notice stabs answer the kick instead of crowding beat 1.';
+          }
+        },
+        {
+          id: 'hat',
+          name: 'HATS / ALETEO',
+          sublabel: 'F#1/A#1 · Sh/OH',
+          states: ['·', 'Sh', 'OH'],
+          colorVar: '--chart-5',
+          booth: 'Your energy gas pedal. Adding 16th shakers jumps a track straight from warm-up to peak-time.',
+          rule: 'Tech-house rides open hats (OH) on steps 3, 7, 11, 15. Aleteo/guaracha packs 16th shakers (Sh) between them.',
+          djs: 'Erick Ibiza & Luis Erre ride crisp off-beat OH sheen with peak-room drive; Nina Flowers fuels nonstop aleteo shaker lift.',
+          ableton: 'Drum Rack pads F#1 (42) / A#1 (46) → EQ Eight (HP @ 500 Hz, gentle 10 kHz air shelf) → Utility (Width 125% for club sparkle).',
+          drillText: 'Mute/unmute Hats to hear how fast high-frequency rush drops out for breakdowns.',
+          runDrill: () => {
+            setAllSoloFalse();
+            muteState.hat = !muteState.hat;
+            return muteState.hat
+              ? 'Hats/Aleteo MUTED — instant strip-back energy for Breakdowns & 4 AM bridges.'
+              : 'Hats/Aleteo UNMUTED — peak-time forward rush restored.';
+          }
+        }
+      ];
+
+      const BLUEPRINT_SECTIONS = [
+        {
+          id: 'intro',
+          locatorNum: 1,
+          title: 'DJ Intro',
+          startBar: 1,
+          endBar: 32,
+          bars: 32,
+          energy: 28,
+          energyLabel: 'Low · Mix-In',
+          colorVar: '--chart-2',
+          layers: { kick: 'Active', sub: 'Muted', tom: 'Filtered', conga: 'Active', horn: 'Muted', vocal: 'Muted' },
+          advice: 'Keep the sub-bass muted for bars 1–16 so you can blend cleanly out of the previous track outro on CDJs without muddy double-bass clashes.',
+          ableton: 'Put an Auto Filter (HP) on your Surdo group sweeping down from 900 Hz → 80 Hz across bars 17–32.',
+          lesson: 'Compare live EQ-low mixing vs baking a reliable 32-bar Drum Rack intro right into Ableton (10 min).',
+          sprintTasks: [
+            'Loop Drum Rack MIDI across bars 1–32 at target BPM',
+            'Leave Sub track muted bars 1–16 (or HP-filtered)',
+            'Drop a 1-bar vocal echo tease on bar 32'
+          ]
+        },
+        {
+          id: 'groove',
+          locatorNum: 2,
+          title: 'Groove Lock',
+          startBar: 33,
+          endBar: 64,
+          bars: 32,
+          energy: 56,
+          energyLabel: 'Medium · Head-Nod',
+          colorVar: '--chart-1',
+          layers: { kick: 'Active', sub: 'Active', tom: 'Active', conga: 'Active', horn: 'Filtered', vocal: 'Filtered' },
+          advice: 'The DJ has swapped basslines by bar 33. Lock the room into the tribal pocket before revealing the main horn hook.',
+          ableton: 'Enable Glue Compressor sidechain on Operator Sub + keep Utility Bass Mono active at 120 Hz.',
+          lesson: 'Dial in Glue Compressor sidechain release so the sub breathes right in tempo (8 min).',
+          sprintTasks: [
+            'Bring Sub Bass clip in cleanly on Bar 33',
+            'Layer Low Surdo / Tom conversation across bars 33–64',
+            'Tease Horn low-pass Auto Filter opening on bar 57'
+          ]
+        },
+        {
+          id: 'break1',
+          locatorNum: 3,
+          title: 'Breakdown 1',
+          startBar: 65,
+          endBar: 80,
+          bars: 16,
+          energy: 36,
+          energyLabel: 'Tension · Drama',
+          colorVar: '--chart-5',
+          layers: { kick: 'Muted', sub: 'Muted', tom: 'Filtered', conga: 'Active', horn: 'Filtered', vocal: 'Active' },
+          advice: 'Give dancers a breath so your diva acapella or dramatic Spanish phrase commands the room while light percussion keeps the beat alive.',
+          ableton: 'Mute Kick/Sub clips at Bar 65 and throw a Return Track Echo/Reverb tail off the last bar-64 clap.',
+          lesson: 'Chop a 16-bar acapella in Complex Warp mode and automate Reverb on the final word (12 min).',
+          sprintTasks: [
+            'Cut Kick & Sub clips cleanly on Bar 65',
+            'Park warped Diva / Latin vocal chop front and center',
+            'Keep filtered congas/shaker gently pulsing underneath'
+          ]
+        },
+        {
+          id: 'build',
+          locatorNum: 4,
+          title: 'Build + Fake-Out',
+          startBar: 81,
+          endBar: 96,
+          bars: 16,
+          energy: 78,
+          energyLabel: 'Rising · Hands Up',
+          colorVar: '--warning',
+          layers: { kick: 'Filtered', sub: 'Muted', tom: 'Active', conga: 'Active', horn: 'Active', vocal: 'Active' },
+          advice: 'Double tom/snare rolls every 4 bars, then cut ALL drums and reverb for 1–2 beats on bar 96. Instant crowd scream.',
+          ableton: 'Group Drums + Horns and automate Auto Filter HP (20 Hz → 450 Hz) plus Pitch-Up riser; hard-cut clip at 96.4.',
+          lesson: 'Build the signature 1-bar circuit fake-out silence with a dry spoken cue in Ableton (10 min).',
+          sprintTasks: [
+            'Draw rising 8th → 16th surdo/snare roll from bars 81–95',
+            'Automate Group Auto Filter HP upward into Bar 96',
+            'Slice out drums on beat 4 of bar 96 with a punchy vocal tag'
+          ]
+        },
+        {
+          id: 'drop1',
+          locatorNum: 5,
+          title: 'Drop 1: Peak',
+          startBar: 97,
+          endBar: 128,
+          bars: 32,
+          energy: 98,
+          energyLabel: 'Peak Fire · Hands Up',
+          colorVar: '--primary',
+          layers: { kick: 'Active', sub: 'Active', tom: 'Active', conga: 'Active', horn: 'Active', vocal: 'Active' },
+          advice: 'Full fireworks. Swap one small element every 8 bars (open hat at 105, horn flip at 113) so the energy keeps climbing.',
+          ableton: 'Duplicate 8-bar Drum/Horn MIDI blocks; delete beat 4 kicks on bar 112 & 128 for classic DJ turnarounds.',
+          lesson: 'Rule of 3 focal layers: Kick+Sub = 1 bed, Percussion = 2, and only 1 Lead (Horn OR Vocal) prominent at a time (10 min).',
+          sprintTasks: [
+            'Play full Kick, Sub, Surdo, Conga, Aleteo & Guaracha Horn',
+            'Erase beat 4 kick on bar 112 for crisp turnaround tension',
+            'Verify Master peak sits below -1 dB with Limiter safety ceiling'
+          ]
+        },
+        {
+          id: 'strip',
+          locatorNum: 6,
+          title: '4 AM Strip-Back',
+          startBar: 129,
+          endBar: 144,
+          bars: 16,
+          energy: 48,
+          energyLabel: 'Dark Reset · Hypnotic',
+          colorVar: '--chart-4',
+          layers: { kick: 'Active', sub: 'Active', tom: 'Active', conga: 'Filtered', horn: 'Muted', vocal: 'Filtered' },
+          advice: 'Strip away bright horns to plunge the floor into dark sweaty drums before Climax 2 — this separates pro after-hours weapons from flat edits.',
+          ableton: 'Mute Horn track abruptly at 129, loop 1 pitched-down vocal word through Ableton Echo (dotted 1/8, feedback 45%).',
+          lesson: 'Create massive contrast by subtracting tracks instead of stacking extra plugins (8 min).',
+          sprintTasks: [
+            'Mute Guaracha Horn & bright hats at Bar 129',
+            'Emphasize dark +1 Phrygian half-step notes in Sub clip',
+            'Loop a short pitched-down vocal syllable with dotted-8th Echo'
+          ]
+        },
+        {
+          id: 'drop2',
+          locatorNum: 7,
+          title: 'Drop 2: Climax',
+          startBar: 145,
+          endBar: 160,
+          bars: 16,
+          energy: 100,
+          energyLabel: 'Max Climax · Second Act',
+          colorVar: '--error',
+          layers: { kick: 'Active', sub: 'Active', tom: 'Active', conga: 'Active', horn: 'Active', vocal: 'Active' },
+          advice: 'Bring the full horn & vocal back harder than Drop 1 — nudge a horn stab up to m3 or add a brisk 16th ride/shaker.',
+          ableton: 'Copy Drop 1 block to 145, double shaker velocity accents, and drop a white-noise Downlifter hit on 145.1.',
+          lesson: 'Build Drop 2 energy lift in 5 minutes inside Ableton without writing a new song (8 min).',
+          sprintTasks: [
+            'Duplicate Drop 1 scenes to Bar 145',
+            'Raise one Horn stab to minor-3rd (m3) for climax lift',
+            'Add reversed crash/noise riser into Bar 161 mix-out'
+          ]
+        },
+        {
+          id: 'outro',
+          locatorNum: 8,
+          title: 'DJ Outro',
+          startBar: 161,
+          endBar: 192,
+          bars: 32,
+          energy: 26,
+          energyLabel: 'Low · Mix-Out',
+          colorVar: '--chart-3',
+          layers: { kick: 'Active', sub: 'Muted', tom: 'Filtered', conga: 'Active', horn: 'Muted', vocal: 'Muted' },
+          advice: 'Give yourself (and other DJs!) a clean, reliable 32-bar drum runway to mix smoothly into the next record.',
+          ableton: 'Highlight bars 1–193, press Cmd/Ctrl+Shift+R (Normalize OFF) and name file KEY_BPM_TrackTitle.',
+          lesson: 'Test your bounce live between two reference tracks in Rekordbox/Serato before calling it finished (10 min).',
+          sprintTasks: [
+            'Strip melodic hooks at Bar 161; mute Sub at Bar 177',
+            'Fade percussion gently across bars 185–192',
+            'Export 24-bit WAV + MP3 test copy tagged with Camelot Key & BPM'
+          ]
+        }
+      ];
+
+      const SKILL_MODULES = [
+        {
+          id: 'mod1',
+          num: '01',
+          title: 'The Pocket (Operator + Glue)',
+          learn: '8m learn',
+          produce: '35m produce',
+          layerId: 'sub',
+          djs: ['ibiza', 'montanez', 'medina', 'erre'],
+          djTags: 'Erick Ibiza · Jesús Montañez · Brian Medina · Luis Erre',
+          takeaway: 'Kick C1 + Operator Sub + Glue Compressor sidechain + Utility Bass Mono (120 Hz) using R / +1 / 8v.',
+          completed: true
+        },
+        {
+          id: 'mod2',
+          num: '02',
+          title: 'Tambor & Samba (Drum Rack + Groove)',
+          learn: '10m learn',
+          produce: '40m produce',
+          layerId: 'conga',
+          djs: ['medina', 'flowers', 'montanez', 'erre'],
+          djTags: 'Brian Medina · Nina Flowers · Jesús Montañez · Luis Erre',
+          takeaway: 'Surdo F1/G1 & Conga A1/D1 call-and-response swung with Ableton Groove Pool (MPC 16 Swing-58).',
+          completed: false
+        },
+        {
+          id: 'mod3',
+          num: '03',
+          title: 'Guaracha Fire (Scale + Drift Brass)',
+          learn: '10m learn',
+          produce: '40m produce',
+          layerId: 'horn',
+          djs: ['flowers', 'medina'],
+          djTags: 'Nina Flowers · Brian Medina',
+          takeaway: 'Off-beat brass stabs through Ableton Scale (Phrygian/Minor) + 16th aleteo shakers driving the top end.',
+          completed: false
+        },
+        {
+          id: 'mod4',
+          num: '04',
+          title: 'Diva & Drama (Warp + Echo)',
+          learn: '12m learn',
+          produce: '45m produce',
+          layerId: 'horn',
+          djs: ['ibiza', 'medina', 'flowers', 'erre'],
+          djTags: 'Erick Ibiza · Brian Medina · Nina Flowers · Luis Erre',
+          takeaway: 'Warping acapellas in Complex mode, Camelot pitch matching, Echo throws & 1-bar silence fake-outs.',
+          completed: false
+        },
+        {
+          id: 'mod5',
+          num: '05',
+          title: 'Hands Up / Lights Out (Auto Filter)',
+          learn: '10m learn',
+          produce: '35m produce',
+          layerId: 'tom',
+          djs: ['montanez', 'ibiza', 'erre'],
+          djTags: 'Jesús Montañez · Erick Ibiza · Luis Erre',
+          takeaway: 'Group Auto Filter HP sweeps, rising 16th tom rolls & dark 4 AM strip-backs recorded from Session View.',
+          completed: false
+        },
+        {
+          id: 'mod6',
+          num: '06',
+          title: 'Club-Ready USB (Master Chain)',
+          learn: '8m learn',
+          produce: '35m produce',
+          layerId: 'kick',
+          djs: ['ibiza', 'montanez', 'medina', 'flowers', 'erre'],
+          djTags: 'All 5 DJ DNAs',
+          takeaway: '192-bar Ableton Locators, EQ Eight mono lows, Limiter safety ceiling & Rekordbox/Serato grid check.',
+          completed: false
+        }
+      ];
+
+      // =====================================================================
+      // APP STATE (+ SAFE LOCAL PERSISTENCE)
+      // =====================================================================
+      let activeTab = 'balancer';
+      let activePresetId = 'flowers';
+      let bpm = PRESETS.flowers.bpm;
+      let camelotKey = PRESETS.flowers.key;
+      let sidechainOn = PRESETS.flowers.sidechain;
+      let swingOn = PRESETS.flowers.swing;
+      let selectedLayerId = 'sub';
+
+      let grid = clonePatterns(PRESETS.flowers.patterns);
+      let muteState = { kick: false, sub: false, tom: false, conga: false, horn: false, hat: false };
+      let soloState = { kick: false, sub: false, tom: false, conga: false, horn: false, hat: false };
+
+      let budgetMins = 60;
+      let balanceModeId = 'sweet';
+      let activeLadderId = 1;
+      let weeklyLearnMins = 56;
+      let weeklyProduceMins = 144;
+      let weeklySessions = 3;
+      let currentTrackTitle = 'Afterhours Tambor Edit #1';
+      let completedBpSections = [];
+
+      let activeMission = {
+        source: PRESETS.flowers.dna,
+        title: PRESETS.flowers.missionTitle,
+        learnTask: PRESETS.flowers.learnTask,
+        produceTasks: [...PRESETS.flowers.produceTasks]
+      };
+
+      let timerPhase = 1;
+      let timerRunning = false;
+      let timerSecondsLeft = 15 * 60;
+      let timerPhaseTotal = 15 * 60;
+      let timerInterval = null;
+      let learnChecked = false;
+      let produceChecks = [false, false, false];
+      let usbChecked = false;
+
+      let selectedBpId = 'intro';
+      let pathFilter = 'all';
+
+      // Dual-mode Audio Engine state (HTML5 <audio> default + Web Audio fallback)
+      let audioMode = 'html5'; // 'html5' | 'webaudio'
+      let volume = 0.9;
+      let audioCtx = null;
+      let waMasterGain = null;
+      let waSource = null;
+      let waStartTime = 0;
+      let waLoopDuration = 0;
+      let currentLoopPcm = null;
+      let currentLoopWavUrl = null;
+      let currentLoopDuration = 0;
+      let currentLoopUseDataUri = false;
+      let isPlaying = false;
+      let displayStep = -1;
+      let playheadRaf = null;
+      let loopRebuildTimer = null;
+      let previewAudioEl = null;
+      let previewWavUrl = null;
+      let suppressMediaPauseEvent = false;
+
+      function loadSavedProgress() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (typeof saved.weeklyLearnMins === 'number') weeklyLearnMins = saved.weeklyLearnMins;
+          if (typeof saved.weeklyProduceMins === 'number') weeklyProduceMins = saved.weeklyProduceMins;
+          if (typeof saved.weeklySessions === 'number') weeklySessions = saved.weeklySessions;
+          if (typeof saved.currentTrackTitle === 'string' && saved.currentTrackTitle.trim()) {
+            currentTrackTitle = saved.currentTrackTitle;
+          }
+          if (Array.isArray(saved.completedBpSections)) completedBpSections = saved.completedBpSections;
+          if (Array.isArray(saved.completedModuleIds)) {
+            SKILL_MODULES.forEach((m) => {
+              m.completed = saved.completedModuleIds.includes(m.id);
+            });
+          }
+        } catch (_err) {
+          // Safe fallback if storage unavailable
+        }
+      }
+
+      function saveProgress() {
+        try {
+          const payload = {
+            weeklyLearnMins,
+            weeklyProduceMins,
+            weeklySessions,
+            currentTrackTitle,
+            completedBpSections,
+            completedModuleIds: SKILL_MODULES.filter((m) => m.completed).map((m) => m.id)
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_err) {
+          // Ignore quota/sandbox errors
+        }
+      }
+
+      function clonePatterns(obj) {
+        const out = {};
+        for (const k of Object.keys(obj)) out[k] = obj[k].slice();
+        return out;
+      }
+
+      function setAllSoloFalse() {
+        for (const k of Object.keys(soloState)) soloState[k] = false;
+      }
+
+      function isLayerAudible(layerId) {
+        const anySolo = Object.values(soloState).some(Boolean);
+        if (anySolo) return Boolean(soloState[layerId]);
+        return !muteState[layerId];
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function showToast(msg) {
+        document.getElementById('toast-message').textContent = msg;
+        document.getElementById('toast-banner').classList.remove('hidden');
+      }
+
+      // =====================================================================
+      // PURE-JS CLUB PCM SYNTH ENGINE (ZERO WEB AUDIO DEPENDENCY FOR RENDER)
+      // =====================================================================
+      function makeSeededRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296 * 2 - 1;
+        };
+      }
+
+      function uint8ToBase64(bytes) {
+        const chunk = 0x8000;
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += chunk) {
+          const slice = bytes.subarray(i, Math.min(bytes.length, i + chunk));
+          binary += String.fromCharCode.apply(null, slice);
+        }
+        return btoa(binary);
+      }
+
+      function setAudioStatus(text, toneVar) {
+        const el = document.getElementById('audio-status-text');
+        const dot = document.getElementById('audio-status-dot');
+        if (el) el.textContent = text;
+        if (dot) dot.style.backgroundColor = `var(${toneVar || '--muted-foreground'})`;
+      }
+
+      function renderKickInto(left, right, startIdx, totalFrames, sr, loopWrap, gain) {
+        const durFrames = Math.floor(0.29 * sr);
+        let phase = 0;
+        let clickPhase = 0;
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          const freq = 48 + (165 - 48) * Math.exp(-t / 0.036);
+          phase += (2 * Math.PI * freq) / sr;
+          const bodyEnv = Math.exp(-t / 0.095);
+          const clickEnv = t < 0.024 ? Math.exp(-t / 0.0055) : 0;
+          const clickFreq = 180 + (950 - 180) * Math.exp(-t / 0.0045);
+          clickPhase += (2 * Math.PI * clickFreq) / sr;
+          const raw = Math.sin(phase) * bodyEnv * 0.96 + Math.sin(clickPhase) * clickEnv * 0.34;
+          const sample = Math.tanh(raw * 1.25) * 0.85 * gain;
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          left[idx] += sample;
+          right[idx] += sample;
+        }
+      }
+
+      function renderSubInto(left, right, scEnv, startIdx, totalFrames, sr, loopWrap, state, targetBpm, keyCode, gain) {
+        const keyInfo = CAMELOT_KEYS[keyCode] || CAMELOT_KEYS['5A'];
+        const offset = state === 2 ? 1 : state === 3 ? 12 : 0;
+        const freq = midiToHz(keyInfo.subMidi + offset);
+        const durSec = Math.min(0.32, (60 / targetBpm) * 0.44);
+        const durFrames = Math.floor(durSec * sr);
+        let p1 = 0;
+        let p2 = 0;
+        let p3 = 0;
+        let lpState = 0;
+        const lpAlpha = 1 - Math.exp((-2 * Math.PI * 360) / sr);
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          p1 += freq / sr;
+          p2 += (freq * 2) / sr;
+          p3 += (freq * 3) / sr;
+          const f1 = p1 - Math.floor(p1);
+          const f2 = p2 - Math.floor(p2);
+          const f3 = p3 - Math.floor(p3);
+          const tri = 4 * Math.abs(f1 - 0.5) - 1;
+          const saw2 = f2 * 2 - 1;
+          const saw3 = f3 * 2 - 1;
+          const harm = saw2 * 0.46 + saw3 * 0.16;
+          lpState += lpAlpha * (harm - lpState);
+          const attack = t < 0.01 ? t / 0.01 : 1;
+          const decay = Math.exp(-t / (durSec * 0.55));
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          const duck = scEnv ? scEnv[idx] : 1.0;
+          const s = (tri * 0.58 + lpState * 0.62) * attack * decay * duck * 0.56 * gain;
+          left[idx] += s;
+          right[idx] += s;
+        }
+      }
+
+      function renderTomInto(left, right, startIdx, totalFrames, sr, loopWrap, state, gain) {
+        const isHi = state === 2;
+        const fStart = isHi ? 175 : 115;
+        const fEnd = isHi ? 120 : 70;
+        const durSec = isHi ? 0.2 : 0.27;
+        const durFrames = Math.floor(durSec * sr);
+        const lPan = isHi ? 0.88 : 0.96;
+        const rPan = isHi ? 1.08 : 0.92;
+        let phase = 0;
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          const freq = fEnd + (fStart - fEnd) * Math.exp(-t / 0.045);
+          phase += (2 * Math.PI * freq) / sr;
+          const env = Math.exp(-t / (isHi ? 0.07 : 0.095));
+          const s = Math.sin(phase) * env * (isHi ? 0.4 : 0.48) * gain;
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          left[idx] += s * lPan;
+          right[idx] += s * rPan;
+        }
+      }
+
+      function renderCongaInto(left, right, rng, startIdx, totalFrames, sr, loopWrap, state, gain) {
+        const isSlap = state === 2;
+        const durSec = isSlap ? 0.11 : 0.16;
+        const durFrames = Math.floor(durSec * sr);
+        const fStart = isSlap ? 440 : 265;
+        const fEnd = isSlap ? 290 : 195;
+        const lPan = isSlap ? 1.08 : 0.84;
+        const rPan = isSlap ? 0.84 : 1.08;
+        let phase = 0;
+        let nLp = 0;
+        let nHp = 0;
+        const alphaLp = 1 - Math.exp((-2 * Math.PI * 3600) / sr);
+        const alphaHp = 1 - Math.exp((-2 * Math.PI * 1100) / sr);
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          const freq = fEnd + (fStart - fEnd) * Math.exp(-t / 0.028);
+          phase += (2 * Math.PI * freq) / sr;
+          const env = Math.exp(-t / (isSlap ? 0.036 : 0.055));
+          let s = Math.sin(phase) * env * (isSlap ? 0.34 : 0.38);
+          if (isSlap && t < 0.05) {
+            const n = rng();
+            nLp += alphaLp * (n - nLp);
+            nHp += alphaHp * (nLp - nHp);
+            const bp = nLp - nHp;
+            s += bp * Math.exp(-t / 0.013) * 0.42;
+          }
+          s *= gain;
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          left[idx] += s * lPan;
+          right[idx] += s * rPan;
+        }
+      }
+
+      function renderHornInto(left, right, startIdx, totalFrames, sr, loopWrap, state, keyCode, gain) {
+        const keyInfo = CAMELOT_KEYS[keyCode] || CAMELOT_KEYS['5A'];
+        const offset = state === 2 ? 1 : state === 3 ? 3 : 0;
+        const baseFreq = midiToHz(keyInfo.hornMidi + offset);
+        const durSec = 0.24;
+        const durFrames = Math.floor(durSec * sr);
+        let p1 = 0;
+        let p2 = 0;
+        let lpL1 = 0;
+        let lpL2 = 0;
+        let lpR1 = 0;
+        let lpR2 = 0;
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          const f1 = baseFreq * (1 + 0.008 * Math.exp(-t / 0.02));
+          p1 += f1 / sr;
+          p2 += (f1 * 1.01) / sr;
+          const s1 = (p1 - Math.floor(p1)) * 2 - 1;
+          const s2 = (p2 - Math.floor(p2)) * 2 - 1;
+          const cutoff = 600 + (2600 - 600) * Math.exp(-t / 0.058);
+          const alpha = 1 - Math.exp((-2 * Math.PI * cutoff) / sr);
+          const rawL = s1 * 0.72 + s2 * 0.28;
+          const rawR = s2 * 0.72 + s1 * 0.28;
+          lpL1 += alpha * (rawL - lpL1);
+          lpL2 += alpha * (lpL1 - lpL2);
+          lpR1 += alpha * (rawR - lpR1);
+          lpR2 += alpha * (lpR1 - lpR2);
+          const env = (t < 0.01 ? t / 0.01 : 1) * Math.exp(-t / 0.095);
+          const g = env * 0.34 * gain;
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          left[idx] += lpL2 * g;
+          right[idx] += lpR2 * g;
+        }
+      }
+
+      function renderHatInto(left, right, rng, startIdx, totalFrames, sr, loopWrap, state, gain) {
+        const isOpen = state === 2;
+        const durSec = isOpen ? 0.14 : 0.038;
+        const durFrames = Math.floor(durSec * sr);
+        let prevL = 0;
+        let prevR = 0;
+        const hpCoeff = isOpen ? 0.8 : 0.86;
+        let hpL = 0;
+        let hpR = 0;
+        for (let i = 0; i < durFrames; i++) {
+          const t = i / sr;
+          const nL = rng();
+          const nR = rng();
+          hpL = hpCoeff * (hpL + nL - prevL);
+          hpR = hpCoeff * (hpR + nR - prevR);
+          prevL = nL;
+          prevR = nR;
+          const env = Math.exp(-t / (isOpen ? 0.048 : 0.011));
+          const g = env * (isOpen ? 0.26 : 0.16) * gain;
+          const rawIdx = startIdx + i;
+          if (!loopWrap && rawIdx >= totalFrames) break;
+          const idx = rawIdx % totalFrames;
+          left[idx] += hpL * g;
+          right[idx] += hpR * g;
+        }
+      }
+
+      function renderGroovePcm(bars, sampleRate, opts) {
+        const cfg = opts || {};
+        const targetBpm = cfg.bpmVal || bpm;
+        const keyCode = cfg.keyCode || camelotKey;
+        const doSidechain = cfg.doSidechain !== undefined ? cfg.doSidechain : sidechainOn;
+        const doSwing = cfg.doSwing !== undefined ? cfg.doSwing : swingOn;
+        const patternGrid = cfg.patternGrid || grid;
+        const audibleFn = cfg.audibleFn || isLayerAudible;
+        const loopWrap = cfg.loopWrap !== undefined ? cfg.loopWrap : true;
+        const gain = cfg.gain !== undefined ? cfg.gain : 1.0;
+
+        const beatDur = 60 / targetBpm;
+        const stepDur = beatDur / 4;
+        const totalSteps = bars * 16;
+        const totalFrames = Math.max(1, Math.round(totalSteps * stepDur * sampleRate));
+        const left = new Float32Array(totalFrames);
+        const right = new Float32Array(totalFrames);
+        const scEnv = new Float32Array(totalFrames);
+        scEnv.fill(1.0);
+
+        const kickAud = audibleFn('kick');
+        const subAud = audibleFn('sub');
+        const tomAud = audibleFn('tom');
+        const congaAud = audibleFn('conga');
+        const hornAud = audibleFn('horn');
+        const hatAud = audibleFn('hat');
+
+        // Build sidechain duck envelope first so sub ducks cleanly on kick wrap too
+        if (doSidechain && kickAud) {
+          const duckLen = Math.floor(Math.min(0.28, beatDur * 0.62) * sampleRate);
+          for (let gs = 0; gs < totalSteps; gs++) {
+            const s = gs % 16;
+            if (!patternGrid.kick[s]) continue;
+            const swingSec = doSwing && s % 2 === 1 ? 0.022 : 0;
+            const startIdx = Math.round((gs * stepDur + swingSec) * sampleRate);
+            for (let i = 0; i < duckLen; i++) {
+              const rawIdx = startIdx + i;
+              if (!loopWrap && rawIdx >= totalFrames) break;
+              const idx = rawIdx % totalFrames;
+              const d = 0.08 * Math.pow(1 / 0.08, i / duckLen);
+              if (d < scEnv[idx]) scEnv[idx] = d;
+            }
+          }
+        }
+
+        const rng = makeSeededRng(1337 + targetBpm * 7);
+
+        for (let gs = 0; gs < totalSteps; gs++) {
+          const s = gs % 16;
+          const swingSec = doSwing && s % 2 === 1 ? 0.022 : 0;
+          const startIdx = Math.round((gs * stepDur + swingSec) * sampleRate);
+          if (!loopWrap && startIdx >= totalFrames) continue;
+
+          if (kickAud && patternGrid.kick[s]) {
+            renderKickInto(left, right, startIdx, totalFrames, sampleRate, loopWrap, gain);
+          }
+          if (subAud && patternGrid.sub[s]) {
+            renderSubInto(left, right, scEnv, startIdx, totalFrames, sampleRate, loopWrap, patternGrid.sub[s], targetBpm, keyCode, gain);
+          }
+          if (tomAud && patternGrid.tom[s]) {
+            renderTomInto(left, right, startIdx, totalFrames, sampleRate, loopWrap, patternGrid.tom[s], gain);
+          }
+          if (congaAud && patternGrid.conga[s]) {
+            renderCongaInto(left, right, rng, startIdx, totalFrames, sampleRate, loopWrap, patternGrid.conga[s], gain);
+          }
+          if (hornAud && patternGrid.horn[s]) {
+            renderHornInto(left, right, startIdx, totalFrames, sampleRate, loopWrap, patternGrid.horn[s], keyCode, gain);
+          }
+          if (hatAud && patternGrid.hat[s]) {
+            renderHatInto(left, right, rng, startIdx, totalFrames, sampleRate, loopWrap, patternGrid.hat[s], gain);
+          }
+        }
+
+        // Smooth 6ms tail fade when rendering linear export (not looping)
+        if (!loopWrap) {
+          const fadeFrames = Math.min(totalFrames, Math.floor(0.006 * sampleRate));
+          for (let i = 0; i < fadeFrames; i++) {
+            const mult = (fadeFrames - i) / fadeFrames;
+            const idx = totalFrames - fadeFrames + i;
+            left[idx] *= mult;
+            right[idx] *= mult;
+          }
+        }
+
+        // Master soft-clip saturation for punchy, clean output on laptop/phone speakers
+        for (let i = 0; i < totalFrames; i++) {
+          left[i] = Math.tanh(left[i] * 1.15) * 0.92;
+          right[i] = Math.tanh(right[i] * 1.15) * 0.92;
+        }
+
+        return { left, right, sampleRate, duration: totalFrames / sampleRate };
+      }
+
+      function renderSingleHitWav(layerId, stateVal) {
+        const sr = 44100;
+        const frames = Math.floor(0.32 * sr);
+        const left = new Float32Array(frames);
+        const right = new Float32Array(frames);
+        const rng = makeSeededRng(4242);
+        if (layerId === 'kick') renderKickInto(left, right, 0, frames, sr, false, 1.0);
+        else if (layerId === 'sub') renderSubInto(left, right, null, 0, frames, sr, false, stateVal, bpm, camelotKey, 1.0);
+        else if (layerId === 'tom') renderTomInto(left, right, 0, frames, sr, false, stateVal, 1.0);
+        else if (layerId === 'conga') renderCongaInto(left, right, rng, 0, frames, sr, false, stateVal, 1.0);
+        else if (layerId === 'horn') renderHornInto(left, right, 0, frames, sr, false, stateVal, camelotKey, 1.0);
+        else if (layerId === 'hat') renderHatInto(left, right, rng, 0, frames, sr, false, stateVal, 1.0);
+        for (let i = 0; i < frames; i++) {
+          left[i] = Math.tanh(left[i] * 1.15) * 0.92;
+          right[i] = Math.tanh(right[i] * 1.15) * 0.92;
+        }
+        return encodeWav16Bit(sr, [left, right]);
+      }
+
+      function renderTestChimeWav() {
+        const sr = 22050;
+        const frames = Math.floor(0.42 * sr);
+        const left = new Float32Array(frames);
+        const right = new Float32Array(frames);
+        let p = 0;
+        for (let i = 0; i < frames; i++) {
+          const t = i / sr;
+          const freq = t < 0.19 ? 440 : 880;
+          const localT = t < 0.19 ? t : t - 0.19;
+          const env = Math.min(1, localT / 0.008) * Math.exp(-localT / 0.09);
+          p += (2 * Math.PI * freq) / sr;
+          const s = Math.sin(p) * env * 0.65;
+          left[i] = s;
+          right[i] = s;
+        }
+        return encodeWav16Bit(sr, [left, right]);
+      }
+
+      // =====================================================================
+      // DUAL-MODE SEAMLESS LOOP PLAYER (HTML5 <audio> + WEB AUDIO FALLBACK)
+      // =====================================================================
+      function configureAudioSession() {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch (_err) {
+          // Not supported on all browsers
+        }
+      }
+
+      function ensureWebAudioUnlocked() {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) throw new Error('Web Audio API unavailable in this browser');
+          audioCtx = new AudioCtx();
+          waMasterGain = audioCtx.createGain();
+          waMasterGain.gain.value = volume;
+          waMasterGain.connect(audioCtx.destination);
+        }
+        if (waMasterGain) waMasterGain.gain.value = volume;
+        if (audioCtx.state === 'suspended') {
+          return audioCtx.resume().then(() => {
+            try {
+              const silent = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+              const s = audioCtx.createBufferSource();
+              s.buffer = silent;
+              s.connect(audioCtx.destination);
+              s.start(0);
+            } catch (_err) { /* ignore */ }
+          });
+        }
+        return Promise.resolve();
+      }
+
+      function stopWebAudioSource() {
+        if (waSource) {
+          try { waSource.stop(); } catch (_err) { /* already stopped */ }
+          try { waSource.disconnect(); } catch (_err) { /* ignore */ }
+          waSource = null;
+        }
+      }
+
+      function setAudioElementSource(wavBytes, preferDataUri) {
+        const audioEl = document.getElementById('groove-audio-el');
+        if (!audioEl) return;
+        const oldUrl = currentLoopWavUrl;
+        let nextSrc = '';
+        if (!preferDataUri) {
+          try {
+            const blob = new Blob([wavBytes], { type: 'audio/wav' });
+            nextSrc = URL.createObjectURL(blob);
+            currentLoopWavUrl = nextSrc;
+            currentLoopUseDataUri = false;
+          } catch (_err) {
+            preferDataUri = true;
+          }
+        }
+        if (preferDataUri) {
+          nextSrc = 'data:audio/wav;base64,' + uint8ToBase64(wavBytes);
+          currentLoopWavUrl = null;
+          currentLoopUseDataUri = true;
+        }
+        audioEl.volume = volume;
+        audioEl.src = nextSrc;
+        if (oldUrl && oldUrl !== nextSrc) {
+          setTimeout(() => URL.revokeObjectURL(oldUrl), 250);
+        }
+      }
+
+      function startWebAudioLoopAtPhase(phaseRatio) {
+        if (!currentLoopPcm || !audioCtx) return;
+        stopWebAudioSource();
+        const { left, right, sampleRate, duration } = currentLoopPcm;
+        const buf = audioCtx.createBuffer(2, left.length, sampleRate);
+        buf.copyToChannel(left, 0);
+        buf.copyToChannel(right, 1);
+
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(waMasterGain);
+
+        const offset = Math.max(0, Math.min(duration - 0.001, (phaseRatio || 0) * duration));
+        src.start(0, offset);
+        waSource = src;
+        waLoopDuration = duration;
+        waStartTime = audioCtx.currentTime - offset;
+      }
+
+      function getCurrentPhaseRatio() {
+        if (!isPlaying) return 0;
+        const dur = currentLoopDuration || 1;
+        if (audioMode === 'html5') {
+          const audioEl = document.getElementById('groove-audio-el');
+          if (audioEl && audioEl.duration > 0) {
+            return (audioEl.currentTime % audioEl.duration) / audioEl.duration;
+          }
+        } else if (audioCtx && waLoopDuration > 0) {
+          const elapsed = Math.max(0, audioCtx.currentTime - waStartTime);
+          return (elapsed % waLoopDuration) / waLoopDuration;
+        }
+        return (Math.max(0, displayStep) / 16) % 1;
+      }
+
+      function rebuildActiveLoop(immediate) {
+        if (!immediate) {
+          clearTimeout(loopRebuildTimer);
+          loopRebuildTimer = setTimeout(() => rebuildActiveLoop(true), 45);
+          return;
+        }
+        const phase = isPlaying ? getCurrentPhaseRatio() : 0;
+        currentLoopPcm = renderGroovePcm(1, 44100, { loopWrap: true });
+        currentLoopDuration = currentLoopPcm.duration;
+        const wavBytes = encodeWav16Bit(currentLoopPcm.sampleRate, [currentLoopPcm.left, currentLoopPcm.right]);
+
+        const audioEl = document.getElementById('groove-audio-el');
+        const wasHtml5Playing = isPlaying && audioMode === 'html5';
+        if (wasHtml5Playing) suppressMediaPauseEvent = true;
+
+        setAudioElementSource(wavBytes, currentLoopUseDataUri);
+
+        if (wasHtml5Playing && audioEl) {
+          const resumeTime = Math.max(0, Math.min(currentLoopDuration - 0.01, phase * currentLoopDuration));
+          const tryResume = () => {
+            try { audioEl.currentTime = resumeTime; } catch (_err) { /* ignore */ }
+            const p = audioEl.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => { suppressMediaPauseEvent = false; }).catch(() => { suppressMediaPauseEvent = false; });
+            } else {
+              suppressMediaPauseEvent = false;
+            }
+          };
+          if (audioEl.readyState >= 1) tryResume();
+          else audioEl.addEventListener('loadedmetadata', tryResume, { once: true });
+        }
+
+        if (isPlaying && audioMode === 'webaudio' && audioCtx) {
+          startWebAudioLoopAtPhase(phase);
+        }
+      }
+
+      function startPlayheadLoop() {
+        cancelAnimationFrame(playheadRaf);
+        const tick = () => {
+          if (!isPlaying) return;
+          const phase = getCurrentPhaseRatio();
+          const stepIdx = Math.floor(phase * 16) % 16;
+          if (stepIdx !== displayStep) updatePlayheadUI(stepIdx);
+          playheadRaf = requestAnimationFrame(tick);
+        };
+        playheadRaf = requestAnimationFrame(tick);
+      }
+
+      function stopAllPlayback() {
+        isPlaying = false;
+        cancelAnimationFrame(playheadRaf);
+        playheadRaf = null;
+        stopWebAudioSource();
+        const audioEl = document.getElementById('groove-audio-el');
+        if (audioEl && !audioEl.paused) {
+          suppressMediaPauseEvent = true;
+          audioEl.pause();
+          setTimeout(() => { suppressMediaPauseEvent = false; }, 50);
+        }
+        updatePlayheadUI(-1);
+        updateTransportButtons();
+        setAudioStatus('Paused', '--muted-foreground');
+      }
+
+      async function startPlayback() {
+        configureAudioSession();
+        if (!currentLoopPcm) rebuildActiveLoop(true);
+        const audioEl = document.getElementById('groove-audio-el');
+
+        if (audioMode === 'html5' && audioEl) {
+          try {
+            audioEl.volume = volume;
+            await audioEl.play();
+            isPlaying = true;
+            updateTransportButtons();
+            startPlayheadLoop();
+            setAudioStatus('Playing (HTML5 Audio)', '--success');
+            return;
+          } catch (htmlErr) {
+            // Automatic fallback to Web Audio if HTML5 play() was blocked
+            try {
+              await ensureWebAudioUnlocked();
+              audioMode = 'webaudio';
+              updateEngineButtonUI();
+              startWebAudioLoopAtPhase(0);
+              isPlaying = true;
+              updateTransportButtons();
+              startPlayheadLoop();
+              setAudioStatus('Playing (Web Audio fallback)', '--success');
+              showToast('Switched automatically to Web Audio fallback so you can hear playback.');
+              return;
+            } catch (waErr) {
+              setAudioStatus('Blocked — use native bar or WAV', '--error');
+              showToast('Browser blocked autoplay. Tap Play on the native audio bar below, check device mute/volume, or click "Bounce 4-Bar Loop (.wav)".');
+              return;
+            }
+          }
+        }
+
+        // Direct Web Audio mode
+        try {
+          await ensureWebAudioUnlocked();
+          startWebAudioLoopAtPhase(0);
+          isPlaying = true;
+          updateTransportButtons();
+          startPlayheadLoop();
+          setAudioStatus('Playing (Web Audio)', '--success');
+        } catch (err) {
+          setAudioStatus('Blocked — try HTML5 Audio', '--error');
+          showToast('Web Audio is blocked in this browser. Click "Engine" to switch to HTML5 Audio or tap Play on the native audio bar.');
+        }
+      }
+
+      function togglePlay() {
+        if (isPlaying) stopAllPlayback();
+        else startPlayback();
+      }
+
+      function previewSingleHit(layerId, stateVal) {
+        if (!stateVal || isPlaying) return;
+        configureAudioSession();
+        try {
+          const wav = renderSingleHitWav(layerId, stateVal);
+          if (!previewAudioEl) previewAudioEl = new Audio();
+          previewAudioEl.volume = volume;
+          previewAudioEl.src = 'data:audio/wav;base64,' + uint8ToBase64(wav);
+          const pr = previewAudioEl.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+        } catch (_err) { /* ignore single-hit preview failures */ }
+      }
+
+      async function playSoundCheck() {
+        configureAudioSession();
+        let htmlOk = false;
+        let waOk = false;
+        try {
+          const chimeWav = renderTestChimeWav();
+          const testEl = new Audio('data:audio/wav;base64,' + uint8ToBase64(chimeWav));
+          testEl.volume = Math.max(0.25, volume);
+          await testEl.play();
+          htmlOk = true;
+        } catch (_err) {
+          htmlOk = false;
+        }
+        try {
+          await ensureWebAudioUnlocked();
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          const now = audioCtx.currentTime;
+          osc.frequency.setValueAtTime(660, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.18 * volume, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now + (htmlOk ? 0.22 : 0));
+          osc.stop(now + (htmlOk ? 0.46 : 0.24));
+          waOk = true;
+        } catch (_err) {
+          waOk = false;
+        }
+        if (htmlOk || waOk) {
+          const parts = [];
+          if (htmlOk) parts.push('HTML5 Audio OK');
+          if (waOk) parts.push('Web Audio OK');
+          setAudioStatus(`Beep sent · ${parts.join(' + ')}`, '--success');
+          showToast(`Test beep played (${parts.join(' + ')}). If still silent, check your device volume or preview pane mute icon.`);
+        } else {
+          setAudioStatus('Audio output blocked', '--error');
+          showToast('Both HTML5 Audio and Web Audio were blocked by this viewer. Try opening the HTML file in Chrome/Safari or downloading "Bounce 4-Bar Loop (.wav)".');
+        }
+      }
+
+      function updateEngineButtonUI() {
+        const btn = document.getElementById('toggle-audio-engine');
+        if (btn) btn.textContent = audioMode === 'html5' ? 'Engine: HTML5 Audio' : 'Engine: Web Audio';
+      }
+
+      function updateTransportButtons() {
+        const icon = isPlaying ? '■' : '▶';
+        document.getElementById('header-play-icon').textContent = icon;
+        document.getElementById('header-play-label').textContent = isPlaying ? 'Stop Groove' : 'Play Groove';
+        document.getElementById('lab-play-icon').textContent = icon;
+        document.getElementById('lab-play-label').textContent = isPlaying ? 'Stop' : 'Play';
+      }
+
+      function updatePlayheadUI(stepIdx) {
+        if (displayStep >= 0) {
+          document.querySelectorAll(`[data-step-col="${displayStep}"]`).forEach((el) => {
+            el.classList.remove('playhead-active');
+          });
+          const oldHdr = document.querySelector(`[data-step-hdr="${displayStep}"]`);
+          if (oldHdr) oldHdr.classList.remove('text-[var(--primary)]', 'font-bold');
+        }
+        displayStep = stepIdx;
+        const readout = document.getElementById('lab-pattern-readout');
+        if (stepIdx >= 0) {
+          document.querySelectorAll(`[data-step-col="${stepIdx}"]`).forEach((el) => {
+            el.classList.add('playhead-active');
+          });
+          const newHdr = document.querySelector(`[data-step-hdr="${stepIdx}"]`);
+          if (newHdr) newHdr.classList.add('text-[var(--primary)]', 'font-bold');
+          readout.textContent = `Step ${String(stepIdx + 1).padStart(2, '0')} / 16`;
+        } else {
+          readout.textContent = 'Step -- / 16';
+        }
+      }
+
+      // =====================================================================
+      // REAL BINARY EXPORTERS: SMF MIDI (.mid), 16-BIT PCM WAV (.wav), .txt
+      // =====================================================================
+      function writeVarLen(value) {
+        let v = Math.max(0, Math.floor(value));
+        const bytes = [v & 0x7f];
+        while ((v >>= 7) > 0) bytes.unshift((v & 0x7f) | 0x80);
+        return bytes;
+      }
+
+      function strBytes(str) {
+        const out = [];
+        for (let i = 0; i < str.length; i++) out.push(str.charCodeAt(i) & 0x7f);
+        return out;
+      }
+
+      function buildMidiTrackChunk(events, trackName) {
+        const data = [];
+        if (trackName) {
+          const nameB = strBytes(trackName);
+          data.push(0x00, 0xff, 0x03, nameB.length, ...nameB);
+        }
+        const sorted = events.slice().sort((a, b) => {
+          if (a.tick !== b.tick) return a.tick - b.tick;
+          return a.order - b.order; // Note-Off (0) before Note-On (1)
+        });
+        let lastTick = 0;
+        for (const ev of sorted) {
+          const delta = Math.max(0, ev.tick - lastTick);
+          lastTick = ev.tick;
+          data.push(...writeVarLen(delta), ...ev.bytes);
+        }
+        data.push(0x00, 0xff, 0x2f, 0x00); // End of Track
+        const len = data.length;
+        return [
+          0x4d, 0x54, 0x72, 0x6b, // "MTrk"
+          (len >>> 24) & 0xff, (len >>> 16) & 0xff, (len >>> 8) & 0xff, len & 0xff,
+          ...data
+        ];
+      }
+
+      function buildSmfFormat1(targetBpm, namedTracks) {
+        const tpqn = 480;
+        const mpq = Math.round(60000000 / targetBpm);
+        const tempoEvents = [
+          { tick: 0, order: 0, bytes: [0xff, 0x51, 0x03, (mpq >>> 16) & 0xff, (mpq >>> 8) & 0xff, mpq & 0xff] },
+          { tick: 0, order: 0, bytes: [0xff, 0x58, 0x04, 0x04, 0x02, 0x18, 0x08] } // 4/4
+        ];
+        const chunks = [buildMidiTrackChunk(tempoEvents, 'PULSO Tempo')];
+        for (const t of namedTracks) chunks.push(buildMidiTrackChunk(t.events, t.name));
+
+        const numTracks = chunks.length;
+        const header = [
+          0x4d, 0x54, 0x68, 0x64, // "MThd"
+          0x00, 0x00, 0x00, 0x06, // header length 6
+          0x00, 0x01,             // format 1
+          (numTracks >>> 8) & 0xff, numTracks & 0xff,
+          (tpqn >>> 8) & 0xff, tpqn & 0xff
+        ];
+        let total = header.length;
+        for (const c of chunks) total += c.length;
+        const out = new Uint8Array(total);
+        let pos = 0;
+        out.set(header, pos); pos += header.length;
+        for (const c of chunks) {
+          out.set(c, pos);
+          pos += c.length;
+        }
+        return out;
+      }
+
+      function makeNoteEvents(pattern, noteResolver, channel, durTicks, targetBpm, doSwing) {
+        const events = [];
+        const stepTicks = 120; // 480 TPQN / 4
+        const maxLoopTick = 64 * stepTicks;
+        const swingTicks = doSwing ? Math.round((0.022 / (60 / targetBpm)) * 480) : 0;
+
+        for (let bar = 0; bar < 4; bar++) {
+          for (let s = 0; s < 16; s++) {
+            const val = pattern[s];
+            if (!val) continue;
+            const resolved = noteResolver(val);
+            if (!resolved) continue;
+            const stepGlobal = bar * 16 + s;
+            const startTick = stepGlobal * stepTicks + (doSwing && s % 2 === 1 ? swingTicks : 0);
+            const endTick = Math.min(maxLoopTick - 1, startTick + durTicks);
+            events.push({
+              tick: startTick,
+              order: 1,
+              bytes: [0x90 | (channel & 0x0f), resolved.note & 0x7f, resolved.vel & 0x7f]
+            });
+            events.push({
+              tick: endTick,
+              order: 0,
+              bytes: [0x80 | (channel & 0x0f), resolved.note & 0x7f, 0x00]
+            });
+          }
+        }
+        return events;
+      }
+
+      function encodeWav16Bit(sampleRate, channelArrays) {
+        const numChannels = channelArrays.length;
+        const numFrames = channelArrays[0].length;
+        const bytesPerSample = 2;
+        const blockAlign = numChannels * bytesPerSample;
+        const dataSize = numFrames * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        const writeAscii = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeAscii(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeAscii(8, 'WAVE');
+        writeAscii(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * blockAlign, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeAscii(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        let offset = 44;
+        for (let i = 0; i < numFrames; i++) {
+          for (let ch = 0; ch < numChannels; ch++) {
+            const sample = Math.max(-1, Math.min(1, channelArrays[ch][i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Uint8Array(buffer);
+      }
+
+      function triggerBlobDownload(bytes, mimeType, filename) {
+        const blob = new Blob([bytes], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        document.getElementById('last-export-file').textContent = `${filename} (${Math.max(1, Math.round(bytes.byteLength / 1024))} KB)`;
+      }
+
+      function getDnaSlug() {
+        const p = PRESETS[activePresetId];
+        return p.id.charAt(0).toUpperCase() + p.id.slice(1);
+      }
+
+      function exportAbletonDrumMidi() {
+        const events = [];
+        if (isLayerAudible('kick')) {
+          events.push(...makeNoteEvents(grid.kick, () => ({ note: 36, vel: 118 }), 9, 95, bpm, swingOn));
+        }
+        if (isLayerAudible('tom')) {
+          events.push(...makeNoteEvents(grid.tom, (v) => ({ note: v === 2 ? 43 : 41, vel: v === 2 ? 98 : 110 }), 9, 95, bpm, swingOn));
+        }
+        if (isLayerAudible('conga')) {
+          events.push(...makeNoteEvents(grid.conga, (v) => ({ note: v === 2 ? 38 : 45, vel: v === 2 ? 102 : 96 }), 9, 85, bpm, swingOn));
+        }
+        if (isLayerAudible('hat')) {
+          events.push(...makeNoteEvents(grid.hat, (v) => ({ note: v === 2 ? 46 : 42, vel: v === 2 ? 100 : 82 }), 9, 80, bpm, swingOn));
+        }
+        if (!events.length) {
+          showToast('All percussion layers are muted — unmute Kick, Tom, Conga, or Hats first.');
+          return;
+        }
+        const midi = buildSmfFormat1(bpm, [{ name: 'PULSO Drum Rack', events }]);
+        const filename = `PULSO_${camelotKey}_${bpm}BPM_${getDnaSlug()}_DrumRack.mid`;
+        triggerBlobDownload(midi, 'audio/midi', filename);
+        showToast(`Downloaded ${filename} — drag straight onto an Ableton Drum Rack track!`);
+      }
+
+      function exportAbletonMelodicMidi() {
+        const keyInfo = CAMELOT_KEYS[camelotKey];
+        const subEvents = isLayerAudible('sub')
+          ? makeNoteEvents(grid.sub, (v) => ({ note: keyInfo.subMidi + (v === 2 ? 1 : v === 3 ? 12 : 0), vel: 108 }), 0, 100, bpm, swingOn)
+          : [];
+        const hornEvents = isLayerAudible('horn')
+          ? makeNoteEvents(grid.horn, (v) => ({ note: keyInfo.hornMidi + (v === 2 ? 1 : v === 3 ? 3 : 0), vel: 102 }), 1, 95, bpm, swingOn)
+          : [];
+
+        const tracks = [];
+        if (subEvents.length) tracks.push({ name: `Sub Bass (${keyInfo.short})`, events: subEvents });
+        if (hornEvents.length) tracks.push({ name: `Guaracha Horn (${keyInfo.short})`, events: hornEvents });
+        if (!tracks.length) {
+          showToast('Sub Bass and Guaracha Horn are muted or empty — add hits or unmute first.');
+          return;
+        }
+        const midi = buildSmfFormat1(bpm, tracks);
+        const filename = `PULSO_${camelotKey}_${bpm}BPM_${getDnaSlug()}_SubHorn.mid`;
+        triggerBlobDownload(midi, 'audio/midi', filename);
+        showToast(`Downloaded ${filename} — drag onto Ableton Operator / Drift tracks!`);
+      }
+
+      function renderAbletonWavLoop() {
+        const btnA = document.getElementById('btn-export-wav');
+        const btnB = document.getElementById('kit-btn-wav');
+        btnA.disabled = true;
+        btnB.disabled = true;
+        showToast(`Rendering seamless 4-bar WAV loop at ${bpm} BPM (${camelotKey})...`);
+
+        setTimeout(() => {
+          try {
+            const pcm = renderGroovePcm(4, 44100, { loopWrap: false });
+            const wavBytes = encodeWav16Bit(pcm.sampleRate, [pcm.left, pcm.right]);
+            const filename = `PULSO_${camelotKey}_${bpm}BPM_${getDnaSlug()}_4Bar.wav`;
+            triggerBlobDownload(wavBytes, 'audio/wav', filename);
+            showToast(`Bounced ${filename} — drop into Ableton Session View (Warp: Beats)!`);
+          } catch (err) {
+            showToast(`WAV render failed: ${err && err.message ? err.message : 'Unable to encode WAV'}`);
+          } finally {
+            btnA.disabled = false;
+            btnB.disabled = false;
+          }
+        }, 16);
+      }
+
+      function exportAbletonCueSheet() {
+        const keyInfo = CAMELOT_KEYS[camelotKey];
+        const preset = PRESETS[activePresetId];
+        const lines = [
+          '================================================================',
+          'PULSO — ABLETON LIVE 192-BAR ARRANGEMENT CUE SHEET',
+          '================================================================',
+          `Active Track : ${currentTrackTitle}`,
+          `Style DNA    : ${preset.dna} (${preset.vibe})`,
+          `BPM          : ${bpm}`,
+          `Camelot Key  : ${keyInfo.label}  (Ableton Scale MIDI Effect -> Root: ${keyInfo.rootName}, Preset: Phrygian or Minor)`,
+          `Groove Swing : ${swingOn ? 'ON -> Use Groove Pool: MPC 16 Swing-58' : 'OFF -> Straight 16th quantized'}`,
+          `Sidechain    : ${sidechainOn ? 'ON -> Glue Compressor (Audio From: Kick, Ratio 4:1, Fast Attack, Threshold ~-18 dB)' : 'OFF'}`,
+          `Total Length : 192 Bars (${barsToTime(192)} at ${bpm} BPM)`,
+          '',
+          '----------------------------------------------------------------',
+          '1. ABLETON ARRANGEMENT LOCATORS (Right-click ruler -> Add Locator)',
+          '----------------------------------------------------------------'
+        ];
+
+        BLUEPRINT_SECTIONS.forEach((s) => {
+          lines.push(`Bar ${String(s.startBar).padStart(3, ' ')} (${barsToTime(s.startBar - 1)}) — [Loc ${s.locatorNum}] ${s.title} (${s.bars} bars | ${s.energyLabel})`);
+          lines.push(`    Ableton Move : ${s.ableton}`);
+          lines.push(`    DJ Mix Tip   : ${s.advice}`);
+        });
+        lines.push(`Bar 193 (${barsToTime(192)}) — [End] Loop / Bounce End`);
+        lines.push('');
+        lines.push('----------------------------------------------------------------');
+        lines.push('2. STOCK ABLETON DEVICE CHAINS (ZERO PAID PLUGINS)');
+        lines.push('----------------------------------------------------------------');
+        LAYERS.forEach((l) => {
+          lines.push(`${l.name} (${l.sublabel}):`);
+          lines.push(`    ${l.ableton}`);
+        });
+        lines.push('');
+        lines.push('----------------------------------------------------------------');
+        lines.push('3. DRUM RACK MIDI PAD MAP (MATCHES PULSO .MID EXPORT)');
+        lines.push('----------------------------------------------------------------');
+        lines.push('Kick: C1 (36) | Conga Slap: D1 (38) | Surdo Lo: F1 (41)');
+        lines.push('Aleteo Shaker: F#1 (42) | Surdo Hi: G1 (43) | Conga Open: A1 (45) | Open Hat: A#1 (46)');
+        lines.push('');
+        lines.push('----------------------------------------------------------------');
+        lines.push('4. FRIDAY KIKI USB EXPORT CHECKLIST (Cmd/Ctrl + Shift + R)');
+        lines.push('----------------------------------------------------------------');
+        lines.push('[ ] Utility "Bass Mono" ON @ 120 Hz on Sub + Kick tracks');
+        lines.push('[ ] Master Limiter ceiling at -0.3 dB (no clipping)');
+        lines.push('[ ] Rendered Bars 1–193, Normalize OFF');
+        lines.push(`[ ] Filename: ${camelotKey}_${bpm}BPM_${currentTrackTitle.replace(/[^a-zA-Z0-9_-]+/g, '_')}.wav`);
+        lines.push('[ ] Tested cue points + beatgrid in Rekordbox / Serato between 2 reference tracks');
+        lines.push('================================================================');
+
+        const bytes = new TextEncoder().encode(lines.join('\n'));
+        const filename = `PULSO_Ableton_CueSheet_${camelotKey}_${bpm}BPM.txt`;
+        triggerBlobDownload(bytes, 'text/plain;charset=utf-8', filename);
+        showToast(`Downloaded ${filename} — keep open beside Ableton Arrangement View!`);
+      }
+
+      // =====================================================================
+      // NAVIGATION & SHARED UI UPDATES
+      // =====================================================================
+      function switchTab(tab) {
+        activeTab = tab;
+        const map = {
+          balancer: ['tab-balancer', 'panel-balancer'],
+          lab: ['tab-lab', 'panel-lab'],
+          blueprint: ['tab-blueprint', 'panel-blueprint'],
+          path: ['tab-path', 'panel-path']
+        };
+        Object.keys(map).forEach((k) => {
+          const btn = document.getElementById(map[k][0]);
+          const panel = document.getElementById(map[k][1]);
+          if (k === tab) {
+            panel.classList.remove('hidden');
+            btn.className = 'nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+          } else {
+            panel.classList.add('hidden');
+            btn.className = 'nav-tab text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]';
+          }
+        });
+      }
+
+      function updateHeaderPill() {
+        const preset = PRESETS[activePresetId];
+        document.getElementById('header-dna-pill').textContent = `${preset.dna} · ${camelotKey} · ${bpm} BPM`;
+        document.getElementById('export-kit-badge').textContent = `${preset.dj} · ${camelotKey} · ${bpm} BPM`;
+      }
+
+      function updateWeeklyRatioUI() {
+        const total = Math.max(1, weeklyLearnMins + weeklyProduceMins);
+        const learnPct = Math.round((weeklyLearnMins / total) * 100);
+        const prodPct = 100 - learnPct;
+
+        let status = 'Healthy Zone';
+        let copy = 'You are spending most of your studio time actually finishing Ableton edits instead of watching tutorials.';
+        let dotVar = '--success';
+        let pillBorder = 'var(--success)';
+        let barColor = 'var(--success)';
+
+        if (learnPct > 45) {
+          status = 'Tutorial Purgatory';
+          copy = 'Stop watching videos! Switch to Kiki Crunch (15/85), grab your MIDI export, and bounce something to USB.';
+          dotVar = '--error';
+          pillBorder = 'var(--error)';
+          barColor = 'var(--error)';
+        } else if (learnPct > 35) {
+          status = 'Watch Balance';
+          copy = 'Learning is creeping past target. Lock Phase 1 to 10 minutes max next Ableton session.';
+          dotVar = '--warning';
+          pillBorder = 'var(--warning)';
+          barColor = 'var(--warning)';
+        }
+
+        document.getElementById('header-ratio-dot').style.backgroundColor = `var(${dotVar})`;
+        document.getElementById('header-ratio-text').textContent = `${learnPct}% Learn / ${prodPct}% Produce — ${status}`;
+
+        const pill = document.getElementById('weekly-status-pill');
+        pill.textContent = status;
+        pill.style.borderColor = pillBorder;
+        pill.style.color = `var(${dotVar})`;
+
+        document.getElementById('weekly-status-copy').textContent = copy;
+        document.getElementById('weekly-learn-val').textContent = `${weeklyLearnMins}m (${learnPct}%)`;
+        document.getElementById('weekly-produce-val').textContent = `${weeklyProduceMins}m (${prodPct}%)`;
+        document.getElementById('weekly-bar-learn').style.width = `${learnPct}%`;
+        document.getElementById('weekly-bar-produce').style.width = `${prodPct}%`;
+        document.getElementById('weekly-bar-produce').style.backgroundColor = barColor;
+        document.getElementById('weekly-sessions-count').textContent = `${weeklySessions} sessions shipped`;
+      }
+
+      // =====================================================================
+      // TAB 1: SESSION BALANCER
+      // =====================================================================
+      function computeSplit() {
+        const mode = BALANCE_MODES.find((m) => m.id === balanceModeId);
+        const bounce = 5;
+        let learn = Math.round((budgetMins * mode.learnPct) / 100);
+        if (learn < 5) learn = 5;
+        let produce = budgetMins - learn - bounce;
+        if (produce < 10) {
+          produce = 10;
+          learn = Math.max(5, budgetMins - produce - bounce);
+        }
+        return { learn, produce, bounce };
+      }
+
+      function renderModes() {
+        const container = document.getElementById('mode-cards-grid');
+        container.innerHTML = '';
+        BALANCE_MODES.forEach((m) => {
+          const active = m.id === balanceModeId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left rounded-xl p-3 border transition cursor-pointer space-y-1 ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]'
+              : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--muted-foreground)]'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">${m.name}</span>
+              <span class="text-xs font-mono font-semibold text-[var(--primary)]">${m.ratio}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug">${m.desc}</p>
+          `;
+          btn.addEventListener('click', () => {
+            balanceModeId = m.id;
+            renderModes();
+            updateSplitBar();
+            resetTimerForCurrentPhase();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function updateSplitBar() {
+        const { learn, produce, bounce } = computeSplit();
+        document.getElementById('split-total-label').textContent = `${budgetMins} min total · ${bounce} min fixed USB export`;
+        document.getElementById('split-bar-learn').style.width = `${(learn / budgetMins) * 100}%`;
+        document.getElementById('split-bar-produce').style.width = `${(produce / budgetMins) * 100}%`;
+        document.getElementById('split-bar-bounce').style.width = `${(bounce / budgetMins) * 100}%`;
+
+        document.getElementById('split-bar-learn-text').textContent = `${learn}m`;
+        document.getElementById('split-bar-produce-text').textContent = `${produce}m`;
+        document.getElementById('split-bar-bounce-text').textContent = `${bounce}m`;
+
+        document.getElementById('split-legend-learn').textContent = `Phase 1 Learn: ${learn}m`;
+        document.getElementById('split-legend-produce').textContent = `Phase 2 Ableton Sprint: ${produce}m`;
+        document.getElementById('split-legend-bounce').textContent = `Phase 3 Cmd+Shift+R USB: ${bounce}m`;
+      }
+
+      function renderMission() {
+        document.getElementById('mission-source-badge').textContent = activeMission.source;
+        document.getElementById('mission-title').textContent = activeMission.title;
+        document.getElementById('gate-learn-label').textContent = activeMission.learnTask;
+        document.getElementById('gate-learn-check').checked = learnChecked;
+
+        const list = document.getElementById('gate-produce-list');
+        list.innerHTML = '';
+        activeMission.produceTasks.forEach((task, idx) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'flex items-start gap-2.5 text-xs cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0';
+          cb.checked = produceChecks[idx];
+          cb.disabled = timerPhase < 2;
+          cb.addEventListener('change', () => {
+            produceChecks[idx] = cb.checked;
+            updatePhaseGatesUI();
+          });
+          const span = document.createElement('span');
+          span.textContent = task;
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          list.appendChild(lbl);
+        });
+
+        document.getElementById('gate-usb-check').checked = usbChecked;
+        updatePhaseGatesUI();
+      }
+
+      function updatePhaseGatesUI() {
+        [1, 2, 3].forEach((p) => {
+          const card = document.getElementById(`phase-card-${p}`);
+          const badge = document.getElementById(`phase-badge-${p}`);
+          if (p === timerPhase) {
+            card.className = 'rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 space-y-3';
+            badge.textContent = 'Active';
+            badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]';
+          } else if (p < timerPhase) {
+            card.className = 'rounded-xl border border-[var(--success)] bg-[var(--content)] p-4 space-y-3';
+            badge.textContent = 'Done';
+            badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)]';
+          } else {
+            card.className = 'rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3 opacity-65';
+            badge.textContent = 'Locked';
+            badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]';
+          }
+        });
+
+        document.getElementById('gate-produce-list').querySelectorAll('input').forEach((cb) => {
+          cb.disabled = timerPhase < 2;
+        });
+        document.getElementById('gate-usb-check').disabled = timerPhase < 3;
+
+        const nextBtn = document.getElementById('timer-next-btn');
+        const logBtn = document.getElementById('btn-log-session');
+
+        if (timerPhase === 1) {
+          nextBtn.disabled = !learnChecked;
+          nextBtn.textContent = learnChecked ? 'Unlock Phase 2: Ableton Sprint →' : 'Check Phase 1 to Unlock →';
+          logBtn.disabled = true;
+        } else if (timerPhase === 2) {
+          const allDone = produceChecks.every(Boolean);
+          nextBtn.disabled = !allDone;
+          nextBtn.textContent = allDone ? 'Unlock Phase 3: USB Export →' : `Finish Sprint (${produceChecks.filter(Boolean).length}/3) →`;
+          logBtn.disabled = true;
+        } else {
+          nextBtn.disabled = true;
+          nextBtn.textContent = 'Final Phase Active';
+          logBtn.disabled = !usbChecked;
+        }
+
+        const phaseNames = { 1: 'Phase 1 · Learn', 2: 'Phase 2 · Ableton Sprint', 3: 'Phase 3 · USB Export' };
+        document.getElementById('timer-phase-label').textContent = phaseNames[timerPhase];
+        document.getElementById('timer-display').textContent = formatMMSS(timerSecondsLeft);
+        const pct = timerPhaseTotal > 0 ? Math.min(100, ((timerPhaseTotal - timerSecondsLeft) / timerPhaseTotal) * 100) : 0;
+        document.getElementById('timer-progress-bar').style.width = `${pct}%`;
+      }
+
+      function resetTimerForCurrentPhase() {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        const { learn, produce, bounce } = computeSplit();
+        const mins = timerPhase === 1 ? learn : timerPhase === 2 ? produce : bounce;
+        timerPhaseTotal = mins * 60;
+        timerSecondsLeft = timerPhaseTotal;
+        document.getElementById('timer-start-btn').textContent = 'Start';
+        updatePhaseGatesUI();
+      }
+
+      function toggleTimer() {
+        if (timerRunning) {
+          timerRunning = false;
+          clearInterval(timerInterval);
+          document.getElementById('timer-start-btn').textContent = 'Resume';
+        } else {
+          timerRunning = true;
+          document.getElementById('timer-start-btn').textContent = 'Pause';
+          timerInterval = setInterval(() => {
+            if (timerSecondsLeft > 0) {
+              timerSecondsLeft -= 1;
+              updatePhaseGatesUI();
+            } else {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              document.getElementById('timer-start-btn').textContent = 'Done';
+              showToast(`Phase ${timerPhase} hit 00:00 — check off your gate to move forward.`);
+            }
+          }, 1000);
+        }
+      }
+
+      function renderLadder() {
+        const container = document.getElementById('ladder-grid');
+        container.innerHTML = '';
+        LADDER_STAGES.forEach((s) => {
+          const active = s.id === activeLadderId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left rounded-xl p-3.5 border transition cursor-pointer space-y-1.5 ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]'
+              : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--muted-foreground)]'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-[var(--primary)]">${s.week}</span>
+              ${active ? '<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">Active</span>' : ''}
+            </div>
+            <div class="text-sm font-bold">${s.title}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug">${s.detail}</p>
+          `;
+          btn.addEventListener('click', () => {
+            activeLadderId = s.id;
+            activeMission = {
+              source: `${s.week} · ${s.title}`,
+              title: s.mission,
+              learnTask: s.learnTask,
+              produceTasks: s.produceTasks.slice()
+            };
+            timerPhase = 1;
+            learnChecked = false;
+            produceChecks = [false, false, false];
+            usbChecked = false;
+            document.getElementById('ladder-active-label').textContent = `Current: ${s.week} · ${s.title}`;
+            renderLadder();
+            renderMission();
+            resetTimerForCurrentPhase();
+            showToast(`Loaded ${s.week}: ${s.title} into the active Ableton sprint.`);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // =====================================================================
+      // TAB 2: CIRCUIT LAB
+      // =====================================================================
+      function loadPreset(presetId) {
+        const p = PRESETS[presetId];
+        activePresetId = presetId;
+        bpm = p.bpm;
+        camelotKey = p.key;
+        sidechainOn = p.sidechain;
+        swingOn = p.swing;
+        grid = clonePatterns(p.patterns);
+        setAllSoloFalse();
+        Object.keys(muteState).forEach((k) => { muteState[k] = false; });
+
+        renderPresetCards();
+        updateLabControlUI();
+        renderSequencer();
+        renderBlueprintTimeline();
+        updateBlueprintInspector();
+        updateHeaderPill();
+        rebuildActiveLoop(true);
+      }
+
+      function renderPresetCards() {
+        const container = document.getElementById('preset-cards-grid');
+        container.innerHTML = '';
+        Object.values(PRESETS).forEach((p) => {
+          const active = p.id === activePresetId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left rounded-xl p-3.5 border transition cursor-pointer space-y-1.5 ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]'
+              : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--muted-foreground)]'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">${p.dna}</span>
+              <span class="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${p.key} · ${p.bpm}</span>
+            </div>
+            <div class="text-xs font-medium text-[var(--primary)]">${p.vibe}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug">${p.note}</p>
+          `;
+          btn.addEventListener('click', () => {
+            loadPreset(p.id);
+            showToast(`Loaded ${p.dna} (${p.bpm} BPM, ${p.key}${p.swing ? ', Latin Swing ON' : ', Straight'}).`);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function updateLabControlUI() {
+        document.getElementById('lab-bpm-slider').value = String(bpm);
+        document.getElementById('lab-bpm-readout').textContent = String(bpm);
+        document.getElementById('lab-key-select').value = camelotKey;
+
+        document.getElementById('sidechain-label').textContent = `Sidechain Pump: ${sidechainOn ? 'ON' : 'OFF'}`;
+        document.getElementById('toggle-sidechain').style.borderColor = sidechainOn ? 'var(--primary)' : 'var(--border)';
+        document.getElementById('sidechain-dot').style.backgroundColor = sidechainOn ? 'var(--success)' : 'var(--muted-foreground)';
+
+        document.getElementById('swing-label').textContent = `Groove Swing: ${swingOn ? 'Latin' : 'Straight'}`;
+        document.getElementById('toggle-swing').style.borderColor = swingOn ? 'var(--accent)' : 'var(--border)';
+        document.getElementById('swing-dot').style.backgroundColor = swingOn ? 'var(--accent)' : 'var(--muted-foreground)';
+
+        updateHeaderPill();
+      }
+
+      function renderSequencer() {
+        const hdr = document.getElementById('step-header-row');
+        hdr.innerHTML = '';
+        for (let s = 0; s < 16; s++) {
+          const d = document.createElement('div');
+          d.dataset.stepHdr = String(s);
+          d.className = `text-center text-xs font-mono tabular-nums py-1 rounded ${
+            s % 4 === 0 ? 'text-[var(--foreground)] font-semibold bg-[var(--content)]' : 'text-[var(--muted-foreground)]'
+          }`;
+          d.textContent = String(s + 1);
+          hdr.appendChild(d);
+        }
+
+        const rowsWrap = document.getElementById('sequencer-rows');
+        rowsWrap.innerHTML = '';
+        const anySolo = Object.values(soloState).some(Boolean);
+
+        LAYERS.forEach((layer) => {
+          const isSelected = layer.id === selectedLayerId;
+          const audible = anySolo ? soloState[layer.id] : !muteState[layer.id];
+
+          const row = document.createElement('div');
+          row.className = `grid gap-1.5 items-center rounded-lg p-1 ${isSelected ? 'bg-[var(--content)]' : ''}`;
+          row.style.gridTemplateColumns = '196px repeat(16, minmax(0, 1fr))';
+
+          const ctrl = document.createElement('div');
+          ctrl.className = 'flex items-center justify-between gap-1.5 pr-1 min-w-0';
+
+          const labelBtn = document.createElement('button');
+          labelBtn.type = 'button';
+          labelBtn.className = 'flex items-center gap-2 text-left min-w-0 flex-1 cursor-pointer';
+          labelBtn.innerHTML = `
+            <span class="w-2.5 h-7 rounded-sm shrink-0" style="background-color: var(${layer.colorVar}); opacity: ${audible ? '1' : '0.35'};"></span>
+            <span class="min-w-0">
+              <span class="block text-xs font-bold truncate ${isSelected ? 'text-[var(--primary)]' : ''}">${layer.name}</span>
+              <span class="block text-xs text-[var(--muted-foreground)] truncate">${layer.sublabel}</span>
+            </span>
+          `;
+          labelBtn.addEventListener('click', () => {
+            selectedLayerId = layer.id;
+            renderSequencer();
+            renderInspector();
+          });
+
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.textContent = 'M';
+          mBtn.className = `w-6 h-6 rounded text-xs font-bold border cursor-pointer shrink-0 ${
+            muteState[layer.id]
+              ? 'bg-[var(--error)] text-[var(--primary-foreground)] border-[var(--error)]'
+              : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+          }`;
+          mBtn.addEventListener('click', () => {
+            muteState[layer.id] = !muteState[layer.id];
+            renderSequencer();
+            rebuildActiveLoop(true);
+          });
+
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.textContent = 'S';
+          sBtn.className = `w-6 h-6 rounded text-xs font-bold border cursor-pointer shrink-0 ${
+            soloState[layer.id]
+              ? 'bg-[var(--warning)] text-[var(--foreground)] border-[var(--warning)]'
+              : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+          }`;
+          sBtn.addEventListener('click', () => {
+            soloState[layer.id] = !soloState[layer.id];
+            renderSequencer();
+            rebuildActiveLoop(true);
+          });
+
+          ctrl.appendChild(labelBtn);
+          ctrl.appendChild(mBtn);
+          ctrl.appendChild(sBtn);
+          row.appendChild(ctrl);
+
+          for (let s = 0; s < 16; s++) {
+            const val = grid[layer.id][s];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.stepCol = String(s);
+            btn.className = `step-btn h-9 rounded-md text-xs font-mono font-bold border cursor-pointer ${
+              displayStep === s ? 'playhead-active' : ''
+            }`;
+            if (val > 0) {
+              btn.style.backgroundColor = `var(${layer.colorVar})`;
+              btn.style.borderColor = `var(${layer.colorVar})`;
+              btn.style.color = 'var(--primary-foreground)';
+              btn.style.opacity = audible ? (val === 1 ? '0.92' : '1') : '0.3';
+              btn.textContent = layer.states[val];
+            } else {
+              btn.style.backgroundColor = s % 4 === 0 ? 'var(--content)' : 'var(--background)';
+              btn.style.borderColor = 'var(--border)';
+              btn.style.color = 'var(--muted-foreground)';
+              btn.textContent = '';
+            }
+            btn.addEventListener('click', () => {
+              grid[layer.id][s] = (grid[layer.id][s] + 1) % layer.states.length;
+              selectedLayerId = layer.id;
+              if (!isPlaying && grid[layer.id][s] > 0) {
+                previewSingleHit(layer.id, grid[layer.id][s]);
+              }
+              rebuildActiveLoop(true);
+              renderSequencer();
+              renderInspector();
+            });
+            row.appendChild(btn);
+          }
+
+          rowsWrap.appendChild(row);
+        });
+      }
+
+      function renderInspector() {
+        const layer = LAYERS.find((l) => l.id === selectedLayerId);
+        document.getElementById('inspector-color-chip').style.backgroundColor = `var(${layer.colorVar})`;
+        document.getElementById('inspector-title').textContent = `${layer.name} — Zero-Theory & Ableton Inspector`;
+        document.getElementById('inspector-booth').textContent = layer.booth;
+        document.getElementById('inspector-rule').textContent = layer.rule;
+        document.getElementById('inspector-djs').textContent = layer.djs;
+        document.getElementById('inspector-ableton').textContent = layer.ableton;
+        document.getElementById('inspector-drill-note').textContent = layer.drillText;
+      }
+
+      // =====================================================================
+      // TAB 3: KIKI BLUEPRINT
+      // =====================================================================
+      function barsToTime(bars) {
+        const secs = Math.round(((bars * 4) / bpm) * 60);
+        return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+      }
+
+      function updateTrackBpProgress() {
+        document.getElementById('track-bp-progress').textContent = `Blueprint: ${completedBpSections.length} / ${BLUEPRINT_SECTIONS.length} sections built`;
+      }
+
+      function renderBlueprintTimeline() {
+        const totalTime = barsToTime(192);
+        document.getElementById('blueprint-bpm-tag').textContent = `At ${bpm} BPM · Total ${totalTime}`;
+        document.getElementById('blueprint-end-time').textContent = `Bar 192 (${totalTime})`;
+
+        const wrap = document.getElementById('blueprint-timeline');
+        wrap.innerHTML = '';
+
+        BLUEPRINT_SECTIONS.forEach((sec) => {
+          const active = sec.id === selectedBpId;
+          const isBuilt = completedBpSections.includes(sec.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.flexGrow = String(sec.bars);
+          btn.style.flexBasis = '0';
+          btn.style.height = `${Math.max(40, sec.energy)}%`;
+          btn.style.backgroundColor = `var(${sec.colorVar})`;
+          btn.className = `energy-bar-transition min-w-0 rounded-lg px-2 py-2 flex flex-col justify-between text-left cursor-pointer border-2 ${
+            active ? 'border-[var(--foreground)] opacity-100' : 'border-transparent opacity-80 hover:opacity-100'
+          }`;
+          btn.innerHTML = `
+            <span class="text-xs font-bold text-[var(--primary-foreground)] truncate">${isBuilt ? '✓ ' : ''}${sec.title}</span>
+            <span class="text-xs font-mono text-[var(--primary-foreground)] opacity-90 truncate">B${sec.startBar} · ${sec.bars}b</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedBpId = sec.id;
+            renderBlueprintTimeline();
+            updateBlueprintInspector();
+          });
+          wrap.appendChild(btn);
+        });
+        updateTrackBpProgress();
+      }
+
+      function updateBlueprintInspector() {
+        const sec = BLUEPRINT_SECTIONS.find((s) => s.id === selectedBpId);
+        document.getElementById('bp-sec-locator').textContent = `Locator ${sec.locatorNum}: Bar ${sec.startBar}`;
+        document.getElementById('bp-sec-bars').textContent = `Bars ${sec.startBar}–${sec.endBar}`;
+        document.getElementById('bp-sec-time').textContent = `${barsToTime(sec.startBar - 1)} – ${barsToTime(sec.endBar)}`;
+        document.getElementById('bp-sec-energy').textContent = `Energy: ${sec.energyLabel}`;
+        document.getElementById('bp-sec-title').textContent = sec.title;
+        document.getElementById('bp-sec-advice').textContent = sec.advice;
+        document.getElementById('bp-sec-ableton').textContent = sec.ableton;
+        document.getElementById('bp-sec-lesson').textContent = sec.lesson;
+        document.getElementById('bp-sec-done-check').checked = completedBpSections.includes(sec.id);
+
+        const gridEl = document.getElementById('bp-layers-grid');
+        gridEl.innerHTML = '';
+        const names = {
+          kick: 'Kick',
+          sub: 'Sub Bass',
+          tom: 'Surdo / Toms',
+          conga: 'Congas / Tamb',
+          horn: 'Guaracha Horn',
+          vocal: 'Diva Vocal / FX'
+        };
+        Object.keys(names).forEach((k) => {
+          const st = sec.layers[k];
+          let stColor = 'var(--muted-foreground)';
+          let stBorder = 'var(--border)';
+          if (st === 'Active') {
+            stColor = 'var(--success)';
+            stBorder = 'var(--success)';
+          } else if (st === 'Filtered') {
+            stColor = 'var(--warning)';
+            stBorder = 'var(--warning)';
+          }
+          const card = document.createElement('div');
+          card.className = 'bg-[var(--content)] rounded-lg p-3 border text-center space-y-1';
+          card.style.borderColor = stBorder;
+          card.innerHTML = `
+            <div class="text-xs font-semibold truncate">${names[k]}</div>
+            <div class="text-xs font-bold" style="color: ${stColor};">${st}</div>
+          `;
+          gridEl.appendChild(card);
+        });
+      }
+
+      // =====================================================================
+      // TAB 4: ABLETON PATH
+      // =====================================================================
+      function renderModules() {
+        const doneCount = SKILL_MODULES.filter((m) => m.completed).length;
+        const pct = Math.round((doneCount / SKILL_MODULES.length) * 100);
+        document.getElementById('path-progress-bar').style.width = `${pct}%`;
+        document.getElementById('path-progress-text').textContent = `${doneCount} / ${SKILL_MODULES.length} Ready`;
+
+        const container = document.getElementById('modules-grid');
+        container.innerHTML = '';
+        const list = pathFilter === 'all' ? SKILL_MODULES : SKILL_MODULES.filter((m) => m.djs.includes(pathFilter));
+
+        list.forEach((mod) => {
+          const card = document.createElement('div');
+          card.className = `bg-[var(--card)] border rounded-xl p-4 flex flex-col justify-between gap-3 ${
+            mod.completed ? 'border-[var(--success)]' : 'border-[var(--border)]'
+          }`;
+
+          const top = document.createElement('div');
+          top.className = 'space-y-2';
+          top.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-[var(--primary)]">MODULE ${mod.num}</span>
+              <span class="text-xs text-[var(--muted-foreground)] font-mono">${mod.learn} · ${mod.produce}</span>
+            </div>
+            <h3 class="text-base font-bold">${mod.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${mod.takeaway}</p>
+            <div class="text-xs font-medium text-[var(--accent)]">${mod.djTags}</div>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)]';
+
+          const lbl = document.createElement('label');
+          lbl.className = 'flex items-center gap-2 text-xs font-semibold cursor-pointer';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = mod.completed;
+          cb.className = 'accent-[var(--success)] w-4 h-4 cursor-pointer';
+          cb.addEventListener('change', () => {
+            mod.completed = cb.checked;
+            saveProgress();
+            renderModules();
+          });
+          const sp = document.createElement('span');
+          sp.textContent = mod.completed ? 'Completed' : 'Mark Ready';
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+
+          const goBtn = document.createElement('button');
+          goBtn.type = 'button';
+          goBtn.className = 'text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer';
+          goBtn.textContent = 'Practice in Lab →';
+          goBtn.addEventListener('click', () => {
+            selectedLayerId = mod.layerId;
+            renderSequencer();
+            renderInspector();
+            switchTab('lab');
+            showToast(`Opened Circuit Lab on ${mod.title}.`);
+          });
+
+          actions.appendChild(lbl);
+          actions.appendChild(goBtn);
+          card.appendChild(top);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      // =====================================================================
+      // EVENT WIRING
+      // =====================================================================
+      document.getElementById('tab-balancer').addEventListener('click', () => switchTab('balancer'));
+      document.getElementById('tab-lab').addEventListener('click', () => switchTab('lab'));
+      document.getElementById('tab-blueprint').addEventListener('click', () => switchTab('blueprint'));
+      document.getElementById('tab-path').addEventListener('click', () => switchTab('path'));
+
+      document.getElementById('header-dna-pill').addEventListener('click', () => switchTab('lab'));
+      document.getElementById('header-play-btn').addEventListener('click', togglePlay);
+      document.getElementById('lab-play-btn').addEventListener('click', togglePlay);
+      document.getElementById('btn-jump-bp-status').addEventListener('click', () => switchTab('blueprint'));
+      document.getElementById('toast-close').addEventListener('click', () => {
+        document.getElementById('toast-banner').classList.add('hidden');
+      });
+
+      document.getElementById('current-track-input').addEventListener('input', (e) => {
+        currentTrackTitle = e.target.value.trim() || 'Untitled Kiki Edit';
+        saveProgress();
+      });
+
+      document.querySelectorAll('.budget-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          budgetMins = Number(btn.dataset.budget);
+          document.querySelectorAll('.budget-btn').forEach((b) => {
+            const act = Number(b.dataset.budget) === budgetMins;
+            b.className = act
+              ? 'budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+              : 'budget-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer';
+          });
+          updateSplitBar();
+          resetTimerForCurrentPhase();
+        });
+      });
+
+      document.getElementById('btn-simulate-binge').addEventListener('click', () => {
+        weeklyLearnMins += 45;
+        saveProgress();
+        updateWeeklyRatioUI();
+        showToast('Simulated +45m tutorial binge — guardrail switched to Warning / Tutorial Purgatory.');
+      });
+      document.getElementById('btn-reset-week').addEventListener('click', () => {
+        weeklyLearnMins = 56;
+        weeklyProduceMins = 144;
+        weeklySessions = 3;
+        saveProgress();
+        updateWeeklyRatioUI();
+        showToast('Weekly ratio reset to baseline (28% Learn / 72% Produce).');
+      });
+
+      document.getElementById('timer-start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', resetTimerForCurrentPhase);
+
+      document.getElementById('gate-learn-check').addEventListener('change', (e) => {
+        learnChecked = e.target.checked;
+        updatePhaseGatesUI();
+      });
+      document.getElementById('btn-jump-lab').addEventListener('click', () => {
+        switchTab('lab');
+        showToast(`Audition ${PRESETS[activePresetId].dna} and grab its Drum Rack or Sub+Horn MIDI for Ableton.`);
+      });
+
+      document.getElementById('timer-next-btn').addEventListener('click', () => {
+        if (timerPhase === 1 && learnChecked) {
+          timerPhase = 2;
+          resetTimerForCurrentPhase();
+          showToast('Phase 2 unlocked — start your Ableton sprint!');
+        } else if (timerPhase === 2 && produceChecks.every(Boolean)) {
+          timerPhase = 3;
+          resetTimerForCurrentPhase();
+          showToast('Phase 3 unlocked — 5 min Cmd+Shift+R USB bounce check!');
+        }
+      });
+
+      document.getElementById('gate-usb-check').addEventListener('change', (e) => {
+        usbChecked = e.target.checked;
+        updatePhaseGatesUI();
+      });
+
+      document.getElementById('btn-log-session').addEventListener('click', () => {
+        const { learn, produce, bounce } = computeSplit();
+        weeklyLearnMins += learn;
+        weeklyProduceMins += (produce + bounce);
+        weeklySessions += 1;
+        timerPhase = 1;
+        learnChecked = false;
+        produceChecks = [false, false, false];
+        usbChecked = false;
+        saveProgress();
+        updateWeeklyRatioUI();
+        renderMission();
+        resetTimerForCurrentPhase();
+        showToast(`Session logged (+${learn}m Learn, +${produce + bounce}m Ableton/USB). Saved locally in browser!`);
+      });
+
+      // Lab controls
+      document.getElementById('lab-bpm-slider').addEventListener('input', (e) => {
+        bpm = Number(e.target.value);
+        document.getElementById('lab-bpm-readout').textContent = String(bpm);
+        renderBlueprintTimeline();
+        updateBlueprintInspector();
+        updateHeaderPill();
+        rebuildActiveLoop(false);
+      });
+
+      document.getElementById('lab-key-select').addEventListener('change', (e) => {
+        camelotKey = e.target.value;
+        updateHeaderPill();
+        rebuildActiveLoop(true);
+        showToast(`Retuned sub-bass & guaracha horns to ${CAMELOT_KEYS[camelotKey].label}.`);
+      });
+
+      document.getElementById('toggle-sidechain').addEventListener('click', () => {
+        sidechainOn = !sidechainOn;
+        updateLabControlUI();
+        rebuildActiveLoop(true);
+      });
+
+      document.getElementById('toggle-swing').addEventListener('click', () => {
+        swingOn = !swingOn;
+        updateLabControlUI();
+        rebuildActiveLoop(true);
+      });
+
+      document.getElementById('btn-clear-solo').addEventListener('click', () => {
+        setAllSoloFalse();
+        Object.keys(muteState).forEach((k) => { muteState[k] = false; });
+        renderSequencer();
+        rebuildActiveLoop(true);
+        showToast('All mutes and solos cleared.');
+      });
+
+      document.getElementById('btn-try-drill').addEventListener('click', () => {
+        const layer = LAYERS.find((l) => l.id === selectedLayerId);
+        const msg = layer.runDrill();
+        renderSequencer();
+        rebuildActiveLoop(true);
+        document.getElementById('inspector-drill-note').textContent = msg;
+        if (!isPlaying) startPlayback();
+      });
+
+      // Audio Output & Sound Check controls
+      document.getElementById('lab-volume-slider').addEventListener('input', (e) => {
+        volume = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+        document.getElementById('lab-volume-readout').textContent = `${Math.round(volume * 100)}%`;
+        const audioEl = document.getElementById('groove-audio-el');
+        if (audioEl) audioEl.volume = volume;
+        if (waMasterGain) waMasterGain.gain.value = volume;
+        if (previewAudioEl) previewAudioEl.volume = volume;
+      });
+
+      document.getElementById('toggle-audio-engine').addEventListener('click', async () => {
+        const wasPlaying = isPlaying;
+        const phase = wasPlaying ? getCurrentPhaseRatio() : 0;
+        if (wasPlaying) stopAllPlayback();
+        audioMode = audioMode === 'html5' ? 'webaudio' : 'html5';
+        updateEngineButtonUI();
+        if (wasPlaying) {
+          if (audioMode === 'webaudio') {
+            try {
+              await ensureWebAudioUnlocked();
+              startWebAudioLoopAtPhase(phase);
+              isPlaying = true;
+              updateTransportButtons();
+              startPlayheadLoop();
+              setAudioStatus('Playing (Web Audio)', '--success');
+            } catch (_err) {
+              setAudioStatus('Web Audio blocked', '--error');
+            }
+          } else {
+            await startPlayback();
+          }
+        } else {
+          setAudioStatus(`Ready (${audioMode === 'html5' ? 'HTML5' : 'Web Audio'})`, '--muted-foreground');
+        }
+      });
+
+      document.getElementById('btn-sound-check').addEventListener('click', playSoundCheck);
+
+      const grooveAudioEl = document.getElementById('groove-audio-el');
+      grooveAudioEl.addEventListener('play', () => {
+        if (audioMode === 'webaudio') {
+          stopWebAudioSource();
+          audioMode = 'html5';
+          updateEngineButtonUI();
+        }
+        isPlaying = true;
+        updateTransportButtons();
+        startPlayheadLoop();
+        setAudioStatus('Playing (HTML5 Audio)', '--success');
+      });
+      grooveAudioEl.addEventListener('pause', () => {
+        if (suppressMediaPauseEvent) return;
+        if (audioMode === 'html5' && isPlaying) {
+          isPlaying = false;
+          cancelAnimationFrame(playheadRaf);
+          playheadRaf = null;
+          updatePlayheadUI(-1);
+          updateTransportButtons();
+          setAudioStatus('Paused', '--muted-foreground');
+        }
+      });
+      grooveAudioEl.addEventListener('error', () => {
+        if (!currentLoopUseDataUri && currentLoopPcm) {
+          const wavBytes = encodeWav16Bit(currentLoopPcm.sampleRate, [currentLoopPcm.left, currentLoopPcm.right]);
+          setAudioElementSource(wavBytes, true);
+          setAudioStatus('Switched to inline WAV', '--warning');
+        } else {
+          setAudioStatus('HTML5 playback error', '--error');
+        }
+      });
+
+      // Export buttons (both Circuit Lab bar & Path kit)
+      document.getElementById('btn-export-drum-midi').addEventListener('click', exportAbletonDrumMidi);
+      document.getElementById('kit-btn-drum-midi').addEventListener('click', exportAbletonDrumMidi);
+      document.getElementById('btn-export-melodic-midi').addEventListener('click', exportAbletonMelodicMidi);
+      document.getElementById('kit-btn-melodic-midi').addEventListener('click', exportAbletonMelodicMidi);
+      document.getElementById('btn-export-wav').addEventListener('click', renderAbletonWavLoop);
+      document.getElementById('kit-btn-wav').addEventListener('click', renderAbletonWavLoop);
+      document.getElementById('btn-export-cuesheet').addEventListener('click', exportAbletonCueSheet);
+      document.getElementById('btn-bp-export-cuesheet').addEventListener('click', exportAbletonCueSheet);
+      document.getElementById('kit-btn-cuesheet').addEventListener('click', exportAbletonCueSheet);
+
+      // Blueprint check & load sprint
+      document.getElementById('bp-sec-done-check').addEventListener('change', (e) => {
+        if (e.target.checked) {
+          if (!completedBpSections.includes(selectedBpId)) completedBpSections.push(selectedBpId);
+        } else {
+          completedBpSections = completedBpSections.filter((id) => id !== selectedBpId);
+        }
+        saveProgress();
+        renderBlueprintTimeline();
+      });
+
+      document.getElementById('btn-load-sprint').addEventListener('click', () => {
+        const sec = BLUEPRINT_SECTIONS.find((s) => s.id === selectedBpId);
+        activeMission = {
+          source: `Locator ${sec.locatorNum} · Bars ${sec.startBar}–${sec.endBar}`,
+          title: `${sec.title}: ${sec.energyLabel}`,
+          learnTask: sec.lesson,
+          produceTasks: sec.sprintTasks.slice()
+        };
+        timerPhase = 1;
+        learnChecked = false;
+        produceChecks = [false, false, false];
+        usbChecked = false;
+        renderMission();
+        resetTimerForCurrentPhase();
+        switchTab('balancer');
+        showToast(`Loaded "${sec.title}" Ableton sprint into Session Balancer.`);
+      });
+
+      // Path filter pills
+      document.querySelectorAll('.path-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pathFilter = btn.dataset.filter;
+          document.querySelectorAll('.path-filter-btn').forEach((b) => {
+            const act = b.dataset.filter === pathFilter;
+            b.className = act
+              ? 'path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+              : 'path-filter-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer';
+          });
+          renderModules();
+        });
+      });
+
+      document.getElementById('btn-reset-all-progress').addEventListener('click', () => {
+        weeklyLearnMins = 56;
+        weeklyProduceMins = 144;
+        weeklySessions = 3;
+        currentTrackTitle = 'Afterhours Tambor Edit #1';
+        completedBpSections = [];
+        SKILL_MODULES.forEach((m, i) => { m.completed = i === 0; });
+        document.getElementById('current-track-input').value = currentTrackTitle;
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (_err) { /* ignore */ }
+        updateWeeklyRatioUI();
+        renderBlueprintTimeline();
+        updateBlueprintInspector();
+        renderModules();
+        showToast('Cleared saved browser progress back to starter state.');
+      });
+
+      // Expose pure format helpers for optional external verification
+      window.__pulsoInspect = { buildSmfFormat1, makeNoteEvents, encodeWav16Bit, renderGroovePcm };
+
+      // Theme toggle (OLED dark default <-> crisp light mode)
+      function syncThemeUI() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const btn = document.getElementById('btn-theme-toggle');
+        if (btn) btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+        const audioEl = document.getElementById('groove-audio-el');
+        if (audioEl) audioEl.style.colorScheme = isLight ? 'light' : 'dark';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isLight ? '#f4f6fb' : '#0a0c14');
+      }
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          try { window.localStorage.setItem('pulso_theme_v1', 'dark'); } catch (_err) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          try { window.localStorage.setItem('pulso_theme_v1', 'light'); } catch (_err) {}
+        }
+        syncThemeUI();
+      });
+
+      // =====================================================================
+      // INITIALIZE
+      // =====================================================================
+      loadSavedProgress();
+      document.getElementById('current-track-input').value = currentTrackTitle;
+      renderModes();
+      updateSplitBar();
+      updateWeeklyRatioUI();
+      renderMission();
+      resetTimerForCurrentPhase();
+      renderLadder();
+      renderPresetCards();
+      updateLabControlUI();
+      updateEngineButtonUI();
+      renderSequencer();
+      renderInspector();
+      renderBlueprintTimeline();
+      updateBlueprintInspector();
+      renderModules();
+      rebuildActiveLoop(true);
+      syncThemeUI();
+      setAudioStatus('Ready (HTML5 Audio)', '--muted-foreground');
+    })();
+  </script>
+</body>
+</html>
